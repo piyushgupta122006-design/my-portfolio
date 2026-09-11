@@ -1,0 +1,213 @@
+/* ── Neo-Brutalist Loading Screen ── */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bgYellow);
+  background-image: var(--bgPattern);
+  background-size: 24px 24px;
+  z-index: 999999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s cubic-bezier(0.2, 0, 0, 1), transform 0.5s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loading-screen-out {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+/* ── Top Header Simulation ── */
+.neo-loader-header {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--cWidth);
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.neo-loader-logo {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--neoBlack);
+  background: var(--neoPink);
+  border: var(--neoBorderThin);
+  box-shadow: var(--neoShadowSm);
+  padding: 6px 14px;
+  border-radius: var(--neoRadiusSm);
+}
+
+.neo-loader-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--neoBlack);
+  background: var(--neoWhite);
+  border: var(--neoBorderThin);
+  box-shadow: var(--neoShadowSm);
+  padding: 6px 16px;
+  border-radius: var(--neoRadiusPill);
+}
+
+.neo-loader-status-pill .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neoGreen);
+  box-shadow: 0 0 6px var(--neoGreen);
+  animation: neoPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes neoPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* ── Center Window Card ── */
+.neo-loader-card {
+  width: 90%;
+  max-width: 480px;
+  background: var(--neoWhite);
+  border: var(--neoBorderThick);
+  box-shadow: var(--neoShadowLg);
+  border-radius: var(--neoRadius);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.4s ease;
+}
+
+.neo-loader-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0px #000;
+}
+
+.neo-loader-body {
+  padding: 32px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.neo-loader-badge {
+  margin-bottom: 12px;
+}
+
+.neo-loader-badge span {
+  background: var(--neoBlueLight);
+  border: 1.5px solid #000;
+  box-shadow: 2px 2px 0px #000;
+  border-radius: var(--neoRadiusPill);
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--neoBlack);
+  letter-spacing: 0.5px;
+}
+
+.neo-loader-title {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 900;
+  color: var(--neoBlack);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.neo-loader-subtitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #4b5563;
+  margin: 0 0 24px 0;
+}
+
+/* ── Progress Bar ── */
+.neo-progress-container {
+  width: 100%;
+  height: 20px;
+  background: var(--bgCream);
+  border: var(--neoBorderThin);
+  box-shadow: 2.5px 2.5px 0px #000;
+  border-radius: var(--neoRadiusPill);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.neo-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neoPink), var(--neoOrange));
+  border-radius: var(--neoRadiusPill);
+  border-right: 2px solid #000;
+  transition: width 0.15s ease-out;
+}
+
+/* ── Footer Row ── */
+.neo-loader-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.neo-loader-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--neoBlack);
+  background: var(--neoPinkLight);
+  border: 1.5px solid #000;
+  box-shadow: 1.5px 1.5px 0px #000;
+  padding: 4px 12px;
+  border-radius: var(--neoRadiusPill);
+}
+
+.neo-loader-subtext {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #6b7280;
+  letter-spacing: 0.5px;
+}
+
+/* ── Bottom Marquee Strip ── */
+.neo-loader-marquee {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  background: var(--neoWhite);
+  border-top: var(--neoBorderThin);
+  padding: 10px 0;
+  overflow: hidden;
+}
+
+.neo-loader-marquee span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--neoBlack);
+  margin: 0 24px;
+  letter-spacing: 1px;
+}
+
+@media only screen and (max-width: 600px) {
+  .neo-loader-header { padding: 0 16px; top: 16px; width: 100%; }
+  .neo-loader-card { width: 92%; }
+  .neo-loader-body { padding: 24px 20px 26px; }
+  .neo-loader-title { font-size: 22px; line-height: 26px; }
+  .neo-loader-footer { flex-direction: column; gap: 8px; }
+}

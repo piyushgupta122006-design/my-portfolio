@@ -1,0 +1,158 @@
+.career-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  place-items: center;
+  justify-content: center;
+  position: relative;
+  opacity: 1;
+  height: auto;
+  margin: auto;
+  padding: 100px 0px 160px;
+}
+
+.career-badge-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.career-badge-top span {
+  background: var(--neoWhite);
+  border: var(--neoBorderThin);
+  box-shadow: var(--neoShadowSm);
+  border-radius: var(--neoRadiusPill);
+  padding: 6px 18px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--neoBlack);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.career-section h2 {
+  font-size: 60px;
+  line-height: 64px;
+  font-weight: 900;
+  text-align: center;
+  color: var(--neoBlack);
+  margin-top: 0px;
+  margin-bottom: 60px;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+}
+
+.career-section h2 > span {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.career-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0px auto;
+  gap: 28px;
+  max-width: 950px;
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+.neo-career-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--neoWhite);
+  border: var(--neoBorderThick);
+  border-radius: var(--neoRadius);
+  box-shadow: var(--neoShadow);
+  padding: 28px 32px;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease;
+}
+
+.neo-career-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--neoShadowLg);
+}
+
+.career-info-box p {
+  width: 48%;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #262626;
+  margin: 0;
+}
+
+.career-info-in {
+  display: flex;
+  width: 46%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.career-role h4 {
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 900;
+  margin: 0 0 6px 0;
+  color: var(--neoBlack);
+}
+
+.career-role h5 {
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0;
+  color: #4b5563;
+}
+
+.career-date-pill {
+  font-size: 14px;
+  font-weight: 900;
+  padding: 6px 16px;
+  border-radius: var(--neoRadiusPill);
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0px #000;
+  white-space: nowrap;
+}
+
+.career-date-pill.pill-pink {
+  background: var(--neoPink);
+  color: #000;
+}
+
+.career-date-pill.pill-blue {
+  background: var(--neoBlueLight);
+  color: #000;
+}
+
+.career-timeline {
+  display: none;
+}
+
+@media only screen and (max-width: 900px) {
+  .career-section h2 { font-size: 42px; line-height: 44px; margin-bottom: 40px; }
+  .neo-career-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 20px;
+  }
+  .career-info-in, .career-info-box p {
+    width: 100%;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .career-section {
+    padding: 60px 0 100px;
+  }
+  .career-section h2 { font-size: 32px; line-height: 36px; margin-bottom: 30px; }
+  .career-role h4 { font-size: 18px; line-height: 22px; }
+  .career-role h5 { font-size: 13px; }
+  .career-date-pill { font-size: 12px; padding: 4px 12px; }
+  .career-info-box p { font-size: 13.5px; line-height: 21px; }
+}
+
+
