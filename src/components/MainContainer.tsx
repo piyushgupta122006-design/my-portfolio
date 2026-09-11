@@ -37,7 +37,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       {isDesktopView && children}
       <div id="smooth-wrapper">
         <div id="smooth-content">
-          <div className="container-main">
+          <div className="container-main bento-super-grid">
             <Landing>{!isDesktopView && children}</Landing>
             <About />
             <WhatIDo />

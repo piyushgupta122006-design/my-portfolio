@@ -434,4 +434,36 @@ main {
   }
 }
 
+/* ── Total Bento Box Super Grid Architecture ── */
+.bento-super-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+}
 
+.bento-super-grid > * {
+  border-radius: 40px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.06) !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 40px !important;
+}
+
+/* Asymmetrical Bento Box Placements */
+.bento-super-grid > .landing-section { grid-column: span 12; }
+.bento-super-grid > .about-section { grid-column: span 7; }
+.bento-super-grid > .whatIDO { grid-column: span 5; }
+.bento-super-grid > .career-section { grid-column: span 5; }
+.bento-super-grid > .techstack-section { grid-column: span 7; }
+.bento-super-grid > .work-section { grid-column: span 12; }
+.bento-super-grid > .contact-section { grid-column: span 12; }
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+  .bento-super-grid > * { grid-column: span 12 !important; }
+}
