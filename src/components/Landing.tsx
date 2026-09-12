@@ -4,36 +4,44 @@ import "./styles/Landing.css";
 const Landing = ({ children }: PropsWithChildren) => {
   return (
     <div className="landing-section" id="landingDiv">
-      <div className="landing-container">
-        <div className="landing-intro">
-          <div className="neo-hero-tag">
-            <span className="neo-star">✦</span> HELLO! I'M
+      {/* 3D Model Injection */}
+      {children}
+      
+      <div className="bento-hero-content">
+        {/* Top Header: Location & Status */}
+        <div className="bento-hero-header">
+          <div className="bento-status-pill">
+            <span className="bento-pulse-ring">
+              <span className="bento-pulse-core"></span>
+            </span>
+            <span className="bento-status-text">Based in India & Worldwide</span>
           </div>
-          <h1>
-            PIYUSH
-            <div className="neo-name-highlight">GUPTA</div>
-          </h1>
+          <span className="bento-version-text">Index 2026 // Vol. 04</span>
         </div>
-        <div className="landing-info">
-          <div className="neo-hero-tag neo-tag-blue">
-            <span className="neo-star">★</span> FULL-STACK &amp;
-          </div>
-          <div className="landing-ticker-box">
-            <div className="landing-ticker-track">
-              <div className="landing-ticker-item">AI TOOLS ✦</div>
-              <div className="landing-ticker-item">SYSTEMS ✦</div>
-              <div className="landing-ticker-item">WEB APPS ✦</div>
-              <div className="landing-ticker-item">AI TOOLS ✦</div>
+
+        {/* Main Typography Block */}
+        <div className="bento-hero-body">
+          <h1 className="bento-hero-title">
+            Product Designer & Creative Technologist crafting precision interfaces.
+          </h1>
+          <p className="bento-hero-subtitle">
+            Bridging architectural ergonomics, modular design systems, and fluid interaction engineering to sculpt quiet, monolithic software experiences.
+          </p>
+        </div>
+
+        {/* Bottom Footer: Identity */}
+        <div className="bento-hero-footer">
+          <div className="bento-identity">
+            <div className="bento-avatar">PG</div>
+            <div className="bento-identity-text">
+              <p className="bento-name">Piyush Gupta</p>
+              <p className="bento-role">Full-Stack Engineer</p>
             </div>
           </div>
         </div>
       </div>
-      {children}
     </div>
   );
 };
 
 export default Landing;
-
-
-
