@@ -24,19 +24,33 @@ const Landing = () => {
         <div className="bento-hero-grid">
           {/* Main Hero Column */}
           <div className="bento-hero-body">
-            {/* Top Identity Tagline with Name & Role */}
-            <div className="bento-hero-eyebrow">
-              <span className="hero-greeting-pill">
+            {/* Main Headline with Name & Role */}
+            <div className="bento-hero-name-row">
+              <h1 className="bento-hero-title">
+                Hi, I'm <span className="hero-name-highlight">Piyush Gupta</span>
+              </h1>
+              <div className="hero-role-pill">
                 <HiSparkles className="hero-sparkle-icon" />
-                Piyush Gupta
-              </span>
-              <span className="hero-tag-text">Full-Stack Engineer &amp; AI Systems Builder</span>
+                <span>Full-Stack Engineer &amp; AI Systems Builder</span>
+              </div>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="bento-hero-title">
+            {/* Punchy Value Proposition Subheading */}
+            <p className="bento-hero-tagline">
               Crafting high-speed web platforms, on-device AI tooling &amp; intuitive digital products.
-            </h1>
+            </p>
+
+            {/* Core Tech Stack Row */}
+            <div className="bento-hero-tech-row">
+              <span className="tech-row-label">CORE TECH</span>
+              <div className="bento-tech-pills">
+                <span className="bento-chip">React 19</span>
+                <span className="bento-chip">TypeScript</span>
+                <span className="bento-chip">Firebase</span>
+                <span className="bento-chip">Gemini AI</span>
+                <span className="bento-chip">Wasm</span>
+              </div>
+            </div>
 
             {/* About Me & Projects Description */}
             <p className="bento-hero-subtitle">
@@ -84,22 +98,18 @@ const Landing = () => {
           </div>
         </div>
 
-        {/* Bottom Footer: Identity & Skills */}
+        {/* Bottom Footer: Education & Highlights Strip */}
         <div className="bento-hero-footer">
           <div className="bento-identity">
             <div className="bento-avatar">PG</div>
             <div className="bento-identity-text">
-              <p className="bento-name">Piyush Gupta</p>
-              <p className="bento-role">BSc CS Undergrad • Full-Stack Developer</p>
+              <p className="bento-name">BSc Computer Science (SYCS)</p>
+              <p className="bento-role">BNN College • Mumbai University</p>
             </div>
           </div>
 
-          <div className="bento-hero-chips">
-            <span className="bento-chip">React 19</span>
-            <span className="bento-chip">TypeScript</span>
-            <span className="bento-chip">Firebase</span>
-            <span className="bento-chip">Gemini AI</span>
-            <span className="bento-chip">Wasm</span>
+          <div className="bento-footer-status">
+            <span className="bento-badge-highlight">🚀 Open for Full-Stack &amp; AI Roles</span>
           </div>
         </div>
       </div>
