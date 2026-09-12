@@ -1,5 +1,6 @@
 .section-container {
-  width: 1300px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .title,
@@ -23,20 +24,21 @@
 
 @media only screen and (max-width: 1600px) {
   .section-container {
-    width: 1200px;
-    max-width: calc(100% - 160px);
+    width: 100%;
+    max-width: 100%;
   }
 }
 
 @media only screen and (max-width: 1400px) {
   .section-container {
-    width: 900px;
+    width: 100%;
+    max-width: 100%;
   }
 }
 
 @media only screen and (max-width: 900px) {
   .section-container {
-    width: 500px;
-    max-width: var(--cWidth);
+    width: 100%;
+    max-width: 100%;
   }
 }

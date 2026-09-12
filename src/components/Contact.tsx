@@ -3,7 +3,7 @@ import "./styles/Contact.css";
 
 const Contact = () => {
   return (
-    <div className="contact-section section-container" id="contact">
+    <div className="contact-section" id="contact">
       <div className="contact-container">
         <div className="contact-badge-top">
           <span>📬 GET IN TOUCH</span>

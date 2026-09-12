@@ -470,10 +470,22 @@ main {
   width: 100% !important;
   box-sizing: border-box !important;
 }
-.bento-super-grid > .techstack-section { grid-column: span 12; }
+.bento-super-grid > .techstack-section {
+  grid-column: span 12;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
 .bento-super-grid > .tech-loading { grid-column: span 12; }
-.bento-super-grid > .work-section { grid-column: span 12; }
-.bento-super-grid > .contact-section { grid-column: span 12; }
+.bento-super-grid > .work-section {
+  grid-column: span 12;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.bento-super-grid > .contact-section {
+  grid-column: span 12;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
 
 /* Mobile Responsiveness */
 @media (max-width: 1024px) {

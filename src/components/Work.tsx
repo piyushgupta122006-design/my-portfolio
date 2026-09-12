@@ -100,7 +100,7 @@ const Work = () => {
 
   return (
     <div className="work-section" id="work">
-      <div className="work-container section-container">
+      <div className="work-container">
         <div className="work-badge-top">
           <span>🚀 PRODUCTION APPS &amp; TOOLS</span>
         </div>
