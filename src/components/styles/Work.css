@@ -1,10 +1,9 @@
-/* ── Neo-Brutalist Work Section ── */
 .work-section {
   position: relative;
   z-index: 1;
-  background-color: var(--bgYellow);
-  border-top: var(--neoBorderThick);
-  padding: 90px 0 110px;
+  padding: 60px 0;
+  width: 100%;
+  height: 100%;
 }
 
 .work-badge-top {
@@ -45,9 +44,8 @@
 }
 
 .work-container {
-  width: var(--cWidth);
-  max-width: 1200px;
-  margin: auto;
+  width: 100%;
+  height: 100%;
 }
 
 /* ── Carousel ── */
@@ -63,15 +61,16 @@
 }
 
 .carousel-track {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
+  display: flex;
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .carousel-slide {
-  min-width: auto !important;
-  max-width: auto !important;
-  flex: none !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
   box-sizing: border-box;
   padding: 0;
 }
@@ -110,7 +109,7 @@
   height: 48px;
   background: var(--neoPink);
   border: var(--neoBorderThin);
-  box-shadow: 2px 2px 0px #000;
+  box-shadow: var(--neoShadowSm);
   border-radius: var(--neoRadiusSm);
   display: flex;
   align-items: center;
@@ -153,8 +152,8 @@
   font-weight: 800;
   color: var(--neoBlack);
   background: var(--neoBlueLight);
-  border: 1.5px solid #000;
-  box-shadow: 1.5px 1.5px 0px #000;
+  border: 1px solid #bfdbfe;
+  box-shadow: var(--neoShadowSm);
   padding: 3px 10px;
   border-radius: var(--neoRadiusPill);
 }
@@ -189,8 +188,8 @@
 
 .neo-tool-pill {
   background: var(--bgCream);
-  border: 1.5px solid #000;
-  box-shadow: 1.5px 1.5px 0px #000;
+  border: 1px solid #e5e7eb;
+  box-shadow: var(--neoShadowSm);
   padding: 3px 10px;
   border-radius: var(--neoRadiusPill);
   font-size: 12px;
@@ -216,7 +215,7 @@
   font-weight: 800;
   text-decoration: none;
   border: var(--neoBorderThin);
-  box-shadow: 2px 2px 0px #000;
+  box-shadow: var(--neoShadowSm);
   transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
   cursor: pointer;
   color: var(--neoBlack) !important;
@@ -237,13 +236,13 @@
 }
 
 .neo-btn-action:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0px #000;
+  transform: translateY(-2px);
+  box-shadow: var(--neoShadow);
 }
 
 .neo-btn-action:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px #000;
+  transform: translateY(1px);
+  box-shadow: var(--neoShadowSm);
 }
 
 .private-repo-badge span {
@@ -252,8 +251,8 @@
   font-weight: 800;
   color: var(--neoBlack);
   background: var(--neoOrange);
-  border: 1.5px solid #000;
-  box-shadow: 1.5px 1.5px 0px #000;
+  border: 1px solid #fed7aa;
+  box-shadow: var(--neoShadowSm);
   padding: 4px 10px;
   border-radius: var(--neoRadiusPill);
 }
@@ -293,7 +292,7 @@
   overscroll-behavior: contain;
   background: var(--neoWhite);
   border: var(--neoBorderThick);
-  box-shadow: 12px 12px 0px #000;
+  box-shadow: var(--neoShadowLg);
   border-radius: var(--neoRadius);
   position: relative;
   animation: neoModalCard 0.25s cubic-bezier(0.2, 0, 0, 1);
@@ -305,19 +304,28 @@
 }
 
 .modal-close-btn {
-  background: transparent;
-  border: none;
-  font-size: 20px;
-  color: #fff;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  background: var(--bgCream);
+  border: var(--neoBorderThin);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0px #000;
+  font-size: 18px;
+  color: var(--neoBlack);
   cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 0;
   transition: transform 0.2s ease;
 }
 
 .modal-close-btn:hover {
-  transform: scale(1.2) rotate(90deg);
+  transform: scale(1.15) rotate(90deg);
 }
 
 .project-modal-body {
@@ -330,8 +338,8 @@
 
 .neo-badge-pink {
   background: var(--neoPink);
-  border: 1.5px solid #000;
-  box-shadow: 2px 2px 0px #000;
+  border: 1px solid #fbcfe8;
+  box-shadow: var(--neoShadowSm);
   font-size: 11px;
   font-weight: 900;
   padding: 3px 10px;
@@ -365,7 +373,7 @@
 .modal-tool-box {
   background: var(--bgCream);
   border: var(--neoBorderThin);
-  box-shadow: 3px 3px 0px #000;
+  box-shadow: var(--neoShadowSm);
   border-radius: var(--neoRadiusSm);
   padding: 16px 18px;
 }
@@ -400,7 +408,7 @@
 .modal-metric-card {
   background: var(--neoWhite);
   border: var(--neoBorderThin);
-  box-shadow: 2.5px 2.5px 0px #000;
+  box-shadow: var(--neoShadowSm);
   border-radius: var(--neoRadiusSm);
   padding: 12px;
   text-align: center;

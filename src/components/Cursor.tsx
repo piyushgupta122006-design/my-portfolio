@@ -22,36 +22,42 @@ const Cursor = () => {
       mousePos.y = e.clientY;
     };
 
-    document.addEventListener("mousemove", onMouseMove);
+    document.addEventListener("mousemove", onMouseMove, { passive: true });
 
     let animId: number;
     function loop() {
-      if (!hover) {
-        const delay = 6;
-        cursorPos.x += (mousePos.x - cursorPos.x) / delay;
-        cursorPos.y += (mousePos.y - cursorPos.y) / delay;
-        gsap.to(cursor, { x: cursorPos.x, y: cursorPos.y, duration: 0.1 });
+      const delay = 5;
+      cursorPos.x += (mousePos.x - cursorPos.x) / delay;
+      cursorPos.y += (mousePos.y - cursorPos.y) / delay;
+      if (cursor) {
+        cursor.style.transform = `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)`;
       }
       animId = requestAnimationFrame(loop);
     }
     animId = requestAnimationFrame(loop);
 
-    const interactiveItems = document.querySelectorAll("[data-cursor]");
-    interactiveItems.forEach((item) => {
-      const element = item as HTMLElement;
-      element.addEventListener("mouseover", () => {
-        if (element.dataset.cursor === "disable") {
-          cursor.classList.add("cursor-disable");
-        }
-      });
-      element.addEventListener("mouseout", () => {
+    const onMouseOver = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest("[data-cursor='disable']");
+      if (target && cursor) {
+        cursor.classList.add("cursor-disable");
+      }
+    };
+
+    const onMouseOut = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest("[data-cursor='disable']");
+      if (target && cursor) {
         cursor.classList.remove("cursor-disable");
-      });
-    });
+      }
+    };
+
+    document.addEventListener("mouseover", onMouseOver, { passive: true });
+    document.addEventListener("mouseout", onMouseOut, { passive: true });
 
     return () => {
       cancelAnimationFrame(animId);
       document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseover", onMouseOver);
+      document.removeEventListener("mouseout", onMouseOut);
     };
   }, []);
 

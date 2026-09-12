@@ -4,14 +4,7 @@ const About = () => {
   return (
     <div className="about-section" id="about">
       <div className="about-me neo-window-card">
-        <div className="neo-card-topbar">
-          <div className="neo-window-dots">
-            <span className="neo-dot red"></span>
-            <span className="neo-dot yellow"></span>
-            <span className="neo-dot green"></span>
-          </div>
-          <span className="neo-card-filename">ABOUT_ME.TXT ✦</span>
-        </div>
+
         <div className="neo-card-body">
           <h3 className="title">About Me</h3>
           <p className="para">

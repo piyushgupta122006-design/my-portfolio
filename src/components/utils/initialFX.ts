@@ -7,12 +7,11 @@ export function initialFX() {
   const mainEl = document.getElementsByTagName("main")[0];
 
   if (mainEl) mainEl.classList.add("main-active");
+  document.body.style.backgroundColor = "#F8F9FA";
 
-  document.body.style.backgroundColor = "#FFE875";
-
-  // Instant, crisp reveal with 0 lag and 0 blur
+  // Bento Box reveal animation with 0 lag
   gsap.fromTo(
-    [".header", ".icons-section", ".landing-intro", ".landing-info"],
+    [".header", ".icons-section", ".landing-section"],
     { opacity: 0, y: 15 },
     {
       opacity: 1,

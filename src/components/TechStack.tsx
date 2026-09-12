@@ -417,7 +417,7 @@ const TechStack = () => {
                   className="tech-icon-box"
                   style={{
                     color: "#000000",
-                    backgroundColor: item.bg === "#241e05" ? "var(--bgYellow)" : item.color,
+                    backgroundColor: item.color,
                   }}
                 >
                   {item.icon}

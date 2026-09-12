@@ -29,7 +29,7 @@
   color: var(--neoBlack);
   background: var(--neoPink);
   border: var(--neoBorderThin);
-  box-shadow: 2px 2px 0px #000;
+  box-shadow: var(--neoShadowSm);
   padding: 4px 12px;
   border-radius: var(--neoRadiusSm);
   display: inline-flex;
@@ -50,7 +50,7 @@
   color: var(--neoBlack);
   background: var(--bgCream);
   border: var(--neoBorderThin);
-  box-shadow: 2px 2px 0px #000;
+  box-shadow: var(--neoShadowSm);
   padding: 4px 14px;
   border-radius: var(--neoRadiusPill);
   transition: all 0.2s ease;
@@ -59,7 +59,7 @@
 .navbar-connect:hover {
   background: var(--neoBlueLight);
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px #000;
+  box-shadow: var(--neoShadow);
 }
 
 .header ul {
@@ -133,7 +133,7 @@
   min-width: 175px;
   background: var(--neoWhite);
   border: var(--neoBorderThin);
-  box-shadow: 4px 4px 0px #000;
+  box-shadow: var(--neoShadowLg);
   border-radius: var(--neoRadiusSm);
   padding: 6px;
   display: flex;
@@ -183,9 +183,9 @@
 
 .resume-dropdown-item:hover {
   background: var(--bgCream);
-  border: 1.5px solid #000;
-  box-shadow: 2px 2px 0px #000;
-  transform: translate(-1px, -1px);
+  border: 1px solid #e5e7eb;
+  box-shadow: var(--neoShadowSm);
+  transform: translateY(-1px);
   text-decoration: none !important;
 }
 

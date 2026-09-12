@@ -42,6 +42,12 @@
   --vh: 100svh;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 h1,
 h2,
 h3,
@@ -370,7 +376,6 @@ main {
   margin: 0;
   flex-grow: 1;
 }
-
 @media screen and (min-width: 768px) {
   body {
     --cWidth: 90%;
@@ -437,7 +442,7 @@ main {
 /* ── Total Bento Box Super Grid Architecture ── */
 .bento-super-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 32px;
   max-width: 1400px;
   margin: 0 auto;
@@ -454,16 +459,31 @@ main {
   padding: 40px !important;
 }
 
-/* Asymmetrical Bento Box Placements */
-.bento-super-grid > .landing-section { grid-column: span 12; }
+.bento-super-grid > .landing-section {
+  grid-column: span 12;
+  padding: 38px 40px 36px !important;
+}
 .bento-super-grid > .about-section { grid-column: span 7; }
 .bento-super-grid > .whatIDO { grid-column: span 5; }
-.bento-super-grid > .career-section { grid-column: span 5; }
-.bento-super-grid > .techstack-section { grid-column: span 7; }
+.bento-super-grid > .career-section {
+  grid-column: span 12;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.bento-super-grid > .techstack-section { grid-column: span 12; }
+.bento-super-grid > .tech-loading { grid-column: span 12; }
 .bento-super-grid > .work-section { grid-column: span 12; }
 .bento-super-grid > .contact-section { grid-column: span 12; }
 
 /* Mobile Responsiveness */
 @media (max-width: 1024px) {
-  .bento-super-grid > * { grid-column: span 12 !important; }
+  .bento-super-grid {
+    padding: 20px;
+    gap: 20px;
+  }
+  .bento-super-grid > * {
+    grid-column: span 12 !important;
+    border-radius: 24px !important;
+    padding: 24px !important;
+  }
 }

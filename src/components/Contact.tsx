@@ -13,14 +13,7 @@ const Contact = () => {
         </h2>
 
         <div className="contact-neo-window">
-          <div className="neo-card-topbar">
-            <div className="neo-window-dots">
-              <span className="neo-dot red"></span>
-              <span className="neo-dot yellow"></span>
-              <span className="neo-dot green"></span>
-            </div>
-            <span className="neo-card-filename">CONTACT_TERMINAL.SH ✦</span>
-          </div>
+
 
           <div className="contact-flex">
             <div className="contact-box">

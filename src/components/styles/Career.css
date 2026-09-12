@@ -6,9 +6,18 @@
   justify-content: center;
   position: relative;
   opacity: 1;
+  width: 100%;
   height: auto;
-  margin: auto;
-  padding: 100px 0px 160px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 20px 0px 40px;
+}
+
+.career-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .career-badge-top {
@@ -18,26 +27,26 @@
 }
 
 .career-badge-top span {
-  background: var(--neoWhite);
-  border: var(--neoBorderThin);
-  box-shadow: var(--neoShadowSm);
-  border-radius: var(--neoRadiusPill);
+  background: #f1f5f9;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  border-radius: 9999px;
   padding: 6px 18px;
   font-size: 13px;
   font-weight: 800;
-  color: var(--neoBlack);
+  color: #18181b;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
 .career-section h2 {
-  font-size: 60px;
-  line-height: 64px;
+  font-size: 54px;
+  line-height: 58px;
   font-weight: 900;
   text-align: center;
   color: var(--neoBlack);
   margin-top: 0px;
-  margin-bottom: 60px;
+  margin-bottom: 40px;
   letter-spacing: -1.5px;
   text-transform: uppercase;
 }
@@ -52,41 +61,42 @@
   display: flex;
   flex-direction: column;
   margin: 0px auto;
-  gap: 28px;
-  max-width: 950px;
+  gap: 24px;
+  max-width: 1000px;
   width: 100%;
-  padding-bottom: 40px;
+  padding-bottom: 20px;
 }
 
 .neo-career-card {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--neoWhite);
-  border: var(--neoBorderThick);
-  border-radius: var(--neoRadius);
-  box-shadow: var(--neoShadow);
+  background: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   padding: 28px 32px;
-  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease, border-color 0.2s ease;
 }
 
 .neo-career-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: var(--neoShadowLg);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
 }
 
 .career-info-box p {
-  width: 48%;
+  width: 50%;
   font-size: 15px;
   font-weight: 500;
   line-height: 24px;
-  color: #262626;
+  color: #374151;
   margin: 0;
 }
 
 .career-info-in {
   display: flex;
-  width: 46%;
+  width: 45%;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
@@ -104,27 +114,27 @@
   font-weight: 700;
   font-size: 14px;
   margin: 0;
-  color: #4b5563;
+  color: #6b7280;
 }
 
 .career-date-pill {
-  font-size: 14px;
-  font-weight: 900;
+  font-size: 13px;
+  font-weight: 800;
   padding: 6px 16px;
-  border-radius: var(--neoRadiusPill);
-  border: 2px solid #000;
-  box-shadow: 2px 2px 0px #000;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
   white-space: nowrap;
 }
 
 .career-date-pill.pill-pink {
-  background: var(--neoPink);
-  color: #000;
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .career-date-pill.pill-blue {
-  background: var(--neoBlueLight);
-  color: #000;
+  background: #e0f2fe;
+  color: #0369a1;
 }
 
 .career-timeline {

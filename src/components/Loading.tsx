@@ -8,15 +8,28 @@ const Loading = ({ percent }: { percent: number }) => {
   const [loaded, setLoaded] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
+  const [currentProgress, setCurrentProgress] = useState(percent > 0 ? percent : 0);
 
-  if (percent >= 100 && !loaded) {
-    setTimeout(() => {
-      setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 400);
-    }, 250);
-  }
+  useEffect(() => {
+    let p = 0;
+    const timer = setInterval(() => {
+      p += Math.floor(Math.random() * 25) + 20;
+      if (p >= 100) {
+        p = 100;
+        setCurrentProgress(100);
+        clearInterval(timer);
+        setTimeout(() => {
+          setLoaded(true);
+          setTimeout(() => {
+            setIsLoaded(true);
+          }, 300);
+        }, 150);
+      } else {
+        setCurrentProgress(p);
+      }
+    }, 35);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     import("./utils/initialFX").then((module) => {
@@ -70,17 +83,17 @@ const Loading = ({ percent }: { percent: number }) => {
           <div className="neo-progress-container">
             <div
               className="neo-progress-fill"
-              style={{ width: `${percent}%` }}
+              style={{ width: `${currentProgress}%` }}
             ></div>
           </div>
 
           {/* Bottom Info Row */}
           <div className="neo-loader-footer">
             <span className="neo-loader-pill">
-              {loaded ? "WELCOME ↗" : `LOADING [ ${percent}% ]`}
+              {loaded ? "WELCOME ↗" : `LOADING [ ${currentProgress}% ]`}
             </span>
             <span className="neo-loader-subtext">
-              {loaded ? "INITIALIZATION COMPLETE" : "BUILDING 3D CANVAS..."}
+              {loaded ? "INITIALIZATION COMPLETE" : "INITIALIZING BENTO INTERFACES..."}
             </span>
           </div>
         </div>

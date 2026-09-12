@@ -138,16 +138,7 @@ const Work = () => {
               {projects.map((project, index) => (
                 <div className="carousel-slide" key={index}>
                   <div className="carousel-neo-card">
-                    <div className="neo-card-topbar">
-                      <div className="neo-window-dots">
-                        <span className="neo-dot red"></span>
-                        <span className="neo-dot yellow"></span>
-                        <span className="neo-dot green"></span>
-                      </div>
-                      <span className="neo-card-filename">
-                        PROJECT_0{index + 1}.EXE ✦
-                      </span>
-                    </div>
+
 
                     <div className="carousel-content">
                       <div className="carousel-info">
@@ -272,13 +263,7 @@ const Work = () => {
               className="project-modal-card neo-window-card"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="neo-card-topbar">
-                <div className="neo-window-dots">
-                  <span className="neo-dot red" onClick={() => setActiveModal(null)}></span>
-                  <span className="neo-dot yellow"></span>
-                  <span className="neo-dot green"></span>
-                </div>
-                <span className="neo-card-filename">STUDYHUB_SYSTEM_SPEC.EXE ✦</span>
+
                 <button
                   className="modal-close-btn"
                   onClick={() => setActiveModal(null)}
@@ -286,7 +271,6 @@ const Work = () => {
                 >
                   <MdClose />
                 </button>
-              </div>
 
               <div className="project-modal-body">
                 <div className="modal-header-badge">
@@ -377,13 +361,7 @@ const Work = () => {
               className="project-modal-card neo-window-card"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="neo-card-topbar">
-                <div className="neo-window-dots">
-                  <span className="neo-dot red" onClick={() => setActiveModal(null)}></span>
-                  <span className="neo-dot yellow"></span>
-                  <span className="neo-dot green"></span>
-                </div>
-                <span className="neo-card-filename">FLASHCRUSH_SYSTEM_SPEC.EXE ✦</span>
+
                 <button
                   className="modal-close-btn"
                   onClick={() => setActiveModal(null)}
@@ -391,7 +369,6 @@ const Work = () => {
                 >
                   <MdClose />
                 </button>
-              </div>
 
               <div className="project-modal-body">
                 <div className="modal-header-badge">

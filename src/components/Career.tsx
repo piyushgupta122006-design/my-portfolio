@@ -2,7 +2,7 @@ import "./styles/Career.css";
 
 const Career = () => {
   return (
-    <div className="career-section section-container" id="education">
+    <div className="career-section" id="education">
       <div className="career-container">
         <div className="career-badge-top">
           <span>🎓 TIMELINE &amp; MILESTONES</span>

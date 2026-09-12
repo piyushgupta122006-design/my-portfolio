@@ -82,8 +82,8 @@ export default function setSplitText() {
   const paras = document.querySelectorAll<HTMLElement>(".para");
   const titles = document.querySelectorAll<HTMLElement>(".title");
 
-  const TriggerStart = window.innerWidth <= 1024 ? "top 60%" : "20% 60%";
-  const ToggleAction = "play pause resume reverse";
+  const TriggerStart = "top 85%";
+  const ToggleAction = "play none none none";
 
   paras.forEach((para) => {
     para.classList.add("visible");
@@ -91,18 +91,18 @@ export default function setSplitText() {
 
     gsap.fromTo(
       split.words,
-      { autoAlpha: 0, y: 50 },
+      { autoAlpha: 0, y: 30 },
       {
         autoAlpha: 1,
         scrollTrigger: {
-          trigger: para.parentElement?.parentElement || para,
+          trigger: para.closest(".about-section") || para,
           toggleActions: ToggleAction,
           start: TriggerStart,
         },
-        duration: 1,
-        ease: "power3.out",
+        duration: 0.6,
+        ease: "power2.out",
         y: 0,
-        stagger: 0.02,
+        stagger: 0.015,
       }
     );
   });
@@ -111,19 +111,18 @@ export default function setSplitText() {
     const split = new SimpleSplitText(title, { type: "chars,lines", linesClass: "split-line" });
     gsap.fromTo(
       split.chars,
-      { autoAlpha: 0, y: 60, rotate: 6 },
+      { autoAlpha: 0, y: 20 },
       {
         autoAlpha: 1,
         scrollTrigger: {
-          trigger: title.parentElement?.parentElement || title,
+          trigger: title.closest(".about-section") || title,
           toggleActions: ToggleAction,
           start: TriggerStart,
         },
-        duration: 0.8,
-        ease: "power2.inOut",
+        duration: 0.6,
+        ease: "power2.out",
         y: 0,
-        rotate: 0,
-        stagger: 0.03,
+        stagger: 0.02,
       }
     );
   });
