@@ -1,119 +1,182 @@
-import "./styles/Landing.css";
-import { FiArrowUpRight, FiMail } from "react-icons/fi";
-import { HiSparkles } from "react-icons/hi2";
+import { PORTFOLIO_PROFILE, TICKER_ITEMS } from "../data/portfolioData";
 
-const Landing = () => {
+interface LandingProps {
+  isReady: boolean;
+  onOpenResume: () => void;
+}
+
+const Landing = ({ isReady, onOpenResume }: LandingProps) => {
   return (
-    <div className="landing-section" id="landingDiv">
-      <div className="bento-hero-content">
-        {/* Top Header: Location & Status */}
-        <div className="bento-hero-header">
-          <div className="bento-status-pill">
-            <span className="bento-pulse-ring">
-              <span className="bento-pulse-core"></span>
-            </span>
-            <span className="bento-status-text">Available for Projects &amp; Roles</span>
-          </div>
-          <div className="bento-header-meta">
-            <span className="bento-location-pill">📍 Mumbai, India</span>
-            <span className="bento-version-text">Portfolio // 2026</span>
-          </div>
-        </div>
-
-        {/* Main Grid: Typography & Metrics */}
-        <div className="bento-hero-grid">
-          {/* Main Hero Column */}
-          <div className="bento-hero-body">
-            {/* Main Headline with Name & Role */}
-            <div className="bento-hero-name-row">
-              <h1 className="bento-hero-title">
-                Hi, I'm <span className="hero-name-highlight">Piyush Gupta</span>
-              </h1>
-              <div className="hero-role-pill">
-                <HiSparkles className="hero-sparkle-icon" />
-                <span>Full-Stack Engineer &amp; AI Systems Builder</span>
-              </div>
-            </div>
-
-            {/* Punchy Value Proposition Subheading */}
-            <p className="bento-hero-tagline">
-              Crafting high-speed web platforms, on-device AI tooling &amp; intuitive digital products.
-            </p>
-
-            {/* Core Tech Stack Row */}
-            <div className="bento-hero-tech-row">
-              <span className="tech-row-label">CORE TECH</span>
-              <div className="bento-tech-pills">
-                <span className="bento-chip">React 19</span>
-                <span className="bento-chip">TypeScript</span>
-                <span className="bento-chip">Firebase</span>
-                <span className="bento-chip">Gemini AI</span>
-                <span className="bento-chip">Wasm</span>
-              </div>
-            </div>
-
-            {/* About Me & Projects Description */}
-            <p className="bento-hero-subtitle">
-              Undergraduate Computer Science student (SYCS) based in Mumbai. I turn complex architectures into high-performance, monolithic software — creator of <a href="#work" className="hero-project-link">BNN CS Study Hub</a> (adopted by 107+ college students) and <a href="#work" className="hero-project-link">FlashCrush</a> (client-side Wasm media &amp; AI studio).
-            </p>
-
-            {/* Quick Action CTAs */}
-            <div className="bento-hero-actions">
-              <a
-                href="#work"
-                className="bento-hero-btn bento-btn-primary"
-                data-cursor="disable"
-              >
-                <span>View Featured Projects</span>
-                <FiArrowUpRight className="hero-btn-icon" />
-              </a>
-              <a
-                href="#contact"
-                className="bento-hero-btn bento-btn-secondary"
-                data-cursor="disable"
-              >
-                <span>Get In Touch</span>
-                <FiMail className="hero-btn-icon" />
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Stats & Highlights Bento Card */}
-          <div className="bento-hero-metrics">
-            <div className="bento-stat-card">
-              <span className="stat-number">107+</span>
-              <span className="stat-label">Active Student Users</span>
-              <p className="stat-desc">Adopting BNN CS Study Hub across 4 semesters</p>
-            </div>
-            <div className="bento-stat-card">
-              <span className="stat-number">17+</span>
-              <span className="stat-label">Wasm &amp; AI Tools</span>
-              <p className="stat-desc">Built into FlashCrush with 0% server latency</p>
-            </div>
-            <div className="bento-stat-card">
-              <span className="stat-number">100%</span>
-              <span className="stat-label">Client-Side Privacy</span>
-              <p className="stat-desc">On-device processing via WebAssembly &amp; ONNX</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Footer: Education & Highlights Strip */}
-        <div className="bento-hero-footer">
-          <div className="bento-identity">
-            <div className="bento-avatar">PG</div>
-            <div className="bento-identity-text">
-              <p className="bento-name">BSc Computer Science (SYCS)</p>
-              <p className="bento-role">BNN College • Mumbai University</p>
-            </div>
-          </div>
-
-          <div className="bento-footer-status">
-            <span className="bento-badge-highlight">🚀 Open for Full-Stack &amp; AI Roles</span>
-          </div>
-        </div>
+    <section
+      className={`hero${isReady ? " is-ready" : ""}`}
+      id="top"
+      aria-labelledby="hero-title"
+      data-hero
+    >
+      <div className="hero__bg" aria-hidden="true">
+        <div className="hero__field hero__field--a"></div>
+        <div className="hero__field hero__field--b"></div>
+        <div className="hero__grid"></div>
+        <div className="hero__spot"></div>
+        <svg className="hero__orbits" viewBox="0 0 800 800" fill="none">
+          <defs>
+            <linearGradient id="orb-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#7DD3FC" stopOpacity=".55" />
+              <stop offset="1" stopColor="#1D4ED8" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <g className="orbit orbit--1">
+            <ellipse cx="400" cy="400" rx="370" ry="370" stroke="url(#orb-g)" />
+            <circle cx="770" cy="400" r="3.5" fill="#7DD3FC" />
+          </g>
+          <g className="orbit orbit--2">
+            <ellipse cx="400" cy="400" rx="290" ry="290" stroke="rgba(125,211,252,.14)" strokeDasharray="2 8" />
+            <circle cx="110" cy="400" r="2.5" fill="#F2F7FF" />
+          </g>
+          <g className="orbit orbit--3">
+            <ellipse cx="400" cy="400" rx="210" ry="210" stroke="rgba(125,211,252,.1)" />
+            <circle cx="400" cy="190" r="2" fill="#7DD3FC" />
+          </g>
+        </svg>
       </div>
-    </div>
+
+      <div className="hero__inner container">
+        <div className="hero__copy">
+          <p className="hero__status" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
+            <span className="dot" aria-hidden="true"></span>
+            {PORTFOLIO_PROFILE.headlineStatus}
+          </p>
+
+          <p className="eyebrow" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
+            {PORTFOLIO_PROFILE.eyebrow}
+          </p>
+
+          <h1 className="hero__title" id="hero-title">
+            <span className="line-mask">
+              <span style={{ "--d": 0 } as React.CSSProperties}>{PORTFOLIO_PROFILE.firstName}</span>
+            </span>
+            <span className="line-mask">
+              <span style={{ "--d": 1 } as React.CSSProperties} className="italic">
+                {PORTFOLIO_PROFILE.lastName}
+                <span className="hero__period">.</span>
+              </span>
+            </span>
+          </h1>
+
+          <p className="hero__lede" data-reveal style={{ "--d": 4 } as React.CSSProperties}>
+            I build <em>intelligent systems</em>, privacy-first WebAssembly utilities, and fast web
+            platforms — from campus academic portals used by 107+ peers to{" "}
+            <em>Kairo</em>, a desktop-first AI assistant currently in development.
+          </p>
+
+          <div className="hero__ctas" data-reveal style={{ "--d": 5 } as React.CSSProperties}>
+            <a className="btn btn--primary" href="#projects" data-magnetic>
+              Explore My Work
+              <svg className="arrow" aria-hidden="true">
+                <use href="#i-arrow" />
+              </svg>
+            </a>
+            <a
+              className="btn btn--ghost"
+              href="/resume"
+              data-magnetic
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenResume();
+              }}
+            >
+              View Resume
+              <svg aria-hidden="true">
+                <use href="#i-ext" />
+              </svg>
+            </a>
+          </div>
+
+          <ul className="hero__social" role="list" data-reveal style={{ "--d": 6 } as React.CSSProperties}>
+            <li>
+              <a className="link-u" href={PORTFOLIO_PROFILE.links.github} target="_blank" rel="noopener noreferrer">
+                <svg className="icon" aria-hidden="true">
+                  <use href="#i-github" />
+                </svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a className="link-u" href={PORTFOLIO_PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer">
+                <svg className="icon" aria-hidden="true">
+                  <use href="#i-linkedin" />
+                </svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a className="link-u" href={PORTFOLIO_PROFILE.links.youtube} target="_blank" rel="noopener noreferrer">
+                <svg className="icon" aria-hidden="true">
+                  <use href="#i-youtube" />
+                </svg>
+                YouTube
+              </a>
+            </li>
+            <li>
+              <a className="link-u" href={PORTFOLIO_PROFILE.links.instagram} target="_blank" rel="noopener noreferrer">
+                <svg className="icon" aria-hidden="true">
+                  <use href="#i-instagram" />
+                </svg>
+                Instagram
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <figure className="portrait" data-tilt>
+          <div className="portrait__frame">
+            <div className="portrait__photo">
+              <img
+                src={PORTFOLIO_PROFILE.portraitImage}
+                width={896}
+                height={1200}
+                alt={PORTFOLIO_PROFILE.portraitAlt}
+                decoding="async"
+              />
+            </div>
+            <span className="portrait__corner portrait__corner--tl" aria-hidden="true"></span>
+            <span className="portrait__corner portrait__corner--br" aria-hidden="true"></span>
+          </div>
+          <figcaption className="portrait__meta">
+            <span className="mono">{PORTFOLIO_PROFILE.portraitFigureLabel}</span>
+            <span className="mono">{PORTFOLIO_PROFILE.portraitCaption}</span>
+          </figcaption>
+          <p className="portrait__chip portrait__chip--a glass" aria-hidden="true">
+            <span className="mono">{PORTFOLIO_PROFILE.chipA.kicker}</span>
+            <b>{PORTFOLIO_PROFILE.chipA.label}</b>
+          </p>
+          <p className="portrait__chip portrait__chip--b glass" aria-hidden="true">
+            <span className="mono">{PORTFOLIO_PROFILE.chipB.kicker}</span>
+            <b>{PORTFOLIO_PROFILE.chipB.label}</b>
+          </p>
+        </figure>
+      </div>
+
+      <a className="hero__scroll" href="#about" aria-label="Scroll to About">
+        <span className="mono">Scroll</span>
+        <span className="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+
+      <div className="ticker" aria-label="Highlights">
+        <ul role="list" className="ticker__track">
+          {TICKER_ITEMS.map((item, idx) => (
+            <li key={`t1-${idx}`}>
+              <b>{item.bold}</b> {item.label}
+            </li>
+          ))}
+          {TICKER_ITEMS.map((item, idx) => (
+            <li key={`t2-${idx}`} aria-hidden="true">
+              <b>{item.bold}</b> {item.label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 };
 

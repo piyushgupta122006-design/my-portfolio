@@ -1,148 +1,227 @@
 import { useEffect, useRef, useState } from "react";
-import HoverLinks from "./HoverLinks";
-import "./styles/Navbar.css";
+import { PORTFOLIO_PROFILE } from "../data/portfolioData";
 
-const Navbar = () => {
-  const [showResumeMenu, setShowResumeMenu] = useState(false);
-  const resumeMenuRef = useRef<HTMLLIElement>(null);
+interface NavbarProps {
+  onOpenResume: () => void;
+}
+
+const NAV_ITEMS = [
+  { id: "about", num: "01", label: "About" },
+  { id: "projects", num: "02", label: "Projects" },
+  { id: "skills", num: "03", label: "Skills" },
+  { id: "achievements", num: "04", label: "Recognition" },
+  { id: "experience", num: "05", label: "Journey" },
+  { id: "contact", num: "06", label: "Contact" },
+];
+
+const Navbar = ({ onOpenResume }: NavbarProps) => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuMountedHidden, setMenuMountedHidden] = useState(true);
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  const navRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const links = document.querySelectorAll<HTMLAnchorElement>(".header ul a[data-href]");
-    const abortController = new AbortController();
+    let lastY = window.scrollY;
+    let ticking = false;
 
-    links.forEach((elem) => {
-      elem.addEventListener("click", (e) => {
-        e.preventDefault();
-        const sectionId = elem.getAttribute("data-href");
-        if (sectionId) {
-          const target = document.querySelector(sectionId);
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth" });
-          }
-        }
-      }, { signal: abortController.signal });
-    });
+    const onScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 24);
+      if (y > 480 && y > lastY + 4) {
+        setIsHidden(true);
+      } else if (y < lastY - 4) {
+        setIsHidden(false);
+      }
+      lastY = y;
+      ticking = false;
+    };
 
-    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
-      if (resumeMenuRef.current && !resumeMenuRef.current.contains(event.target as Node)) {
-        setShowResumeMenu(false);
+    const handleScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(onScroll);
+        ticking = true;
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("touchstart", handleClickOutside);
-    return () => {
-      abortController.abort();
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("touchstart", handleClickOutside);
-    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section"));
+    if (!("IntersectionObserver" in window) || sections.length === 0) return;
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          const matchesLink = NAV_ITEMS.some((item) => item.id === id);
+          setActiveId(matchesLink ? id : null);
+        });
+      },
+      { rootMargin: "-45% 0px -54% 0px" }
+    );
+
+    sections.forEach((sec) => spy.observe(sec));
+    return () => spy.disconnect();
+  }, []);
+
+  const closeMenu = (returnFocus = true) => {
+    setMenuOpen(false);
+    document.body.style.overflow = "";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setMenuMountedHidden(true);
+    } else {
+      window.setTimeout(() => {
+        setMenuMountedHidden(true);
+      }, 700);
+    }
+    if (returnFocus) toggleRef.current?.focus();
+  };
+
+  const openMenu = () => {
+    setMenuMountedHidden(false);
+    requestAnimationFrame(() => setMenuOpen(true));
+    document.body.style.overflow = "hidden";
+    window.setTimeout(() => {
+      menuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    }, 50);
+  };
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 961px)");
+    const onMqChange = (e: MediaQueryListEvent) => {
+      if (e.matches && menuOpen) closeMenu(false);
+    };
+    mq.addEventListener("change", onMqChange);
+    return () => mq.removeEventListener("change", onMqChange);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (e.key === "Tab" && menuRef.current && toggleRef.current) {
+        const focusables = [
+          ...Array.from(menuRef.current.querySelectorAll<HTMLElement>("a, button")),
+          toggleRef.current,
+        ];
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  const handleResumeClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (menuOpen) closeMenu(false);
+    onOpenResume();
+  };
+
   return (
-    <>
-      <header className="header" id="navbar">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          PG
+    <header
+      ref={navRef}
+      className={`nav${isScrolled ? " is-scrolled" : ""}${isHidden ? " is-hidden" : ""}${menuOpen ? " is-open" : ""}`}
+      data-nav
+    >
+      <div className="nav__inner container">
+        <a className="nav__brand" href="#top" aria-label={`${PORTFOLIO_PROFILE.fullName} — back to top`}>
+          <svg className="nav__mono" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="11" />
+            <text x="20" y="26.5" textAnchor="middle">
+              {PORTFOLIO_PROFILE.initials}
+            </text>
+          </svg>
+          <span className="nav__name">{PORTFOLIO_PROFILE.fullName}</span>
         </a>
-        <a
-          href="https://www.linkedin.com/in/piyush-gupta-377694335/"
-          className="navbar-connect"
-          data-cursor="disable"
-          target="_blank"
-          rel="noreferrer"
+
+        <nav className="nav__links" aria-label="Primary">
+          <ul role="list">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  data-navlink
+                  aria-current={activeId === item.id ? "true" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <a className="btn btn--ghost btn--small nav__cta" href="/resume" onClick={handleResumeClick}>
+          Resume
+        </a>
+
+        <button
+          ref={toggleRef}
+          className="nav__toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          data-menu-toggle
+          onClick={() => (menuOpen ? closeMenu(true) : openMenu())}
         >
-          linkedin.com/in/piyush-gupta
-        </a>
-        <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
-          <li className="navbar-resume-item" ref={resumeMenuRef}>
-            <button
-              type="button"
-              className="navbar-resume-btn"
-              data-cursor="disable"
-              onClick={() => setShowResumeMenu((prev) => !prev)}
-              aria-expanded={showResumeMenu}
-              aria-haspopup="true"
-            >
-              <span>RESUME</span>
-              <svg
-                width="11"
-                height="11"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{
-                  transform: showResumeMenu ? "rotate(180deg)" : "rotate(0deg)",
-                  transition: "transform 0.2s ease",
-                }}
-              >
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
+          <span className="visually-hidden">{menuOpen ? "Close menu" : "Open menu"}</span>
+          <span className="nav__burger" aria-hidden="true">
+            <i></i>
+            <i></i>
+          </span>
+        </button>
+      </div>
 
-            {showResumeMenu && (
-              <div className="resume-dropdown-menu">
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="resume-dropdown-item"
-                  data-cursor="disable"
-                  onClick={() => setShowResumeMenu(false)}
-                >
-                  <span className="dropdown-item-label">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                      <circle cx="12" cy="12" r="3"></circle>
-                    </svg>
-                    View Resume
-                  </span>
-                  <span className="dropdown-item-arrow">↗</span>
+      <div
+        ref={menuRef}
+        className={`mobile-menu${menuOpen ? " is-open" : ""}`}
+        id="mobile-menu"
+        data-menu
+        hidden={menuMountedHidden}
+      >
+        <nav aria-label="Mobile">
+          <ol role="list">
+            {NAV_ITEMS.map((item, idx) => (
+              <li key={item.id} style={{ "--i": idx } as React.CSSProperties}>
+                <a href={`#${item.id}`} onClick={() => closeMenu(false)}>
+                  <span className="mono">{item.num}</span>
+                  {item.label}
                 </a>
-                <a
-                  href="/resume.pdf"
-                  download="Piyush_Gupta_Resume.pdf"
-                  className="resume-dropdown-item dropdown-item-download"
-                  data-cursor="disable"
-                  onClick={() => setShowResumeMenu(false)}
-                >
-                  <span className="dropdown-item-label">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                      <polyline points="7 10 12 15 17 10"></polyline>
-                      <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    Download
-                  </span>
-                  <span className="dropdown-item-arrow">↓</span>
-                </a>
-              </div>
-            )}
-          </li>
-        </ul>
-      </header>
-
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
-      <div className="nav-fade"></div>
-    </>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="mobile-menu__foot">
+          <a className="btn btn--primary" href="/resume" onClick={handleResumeClick}>
+            View Resume
+          </a>
+          <a className="mono link-u" href={`mailto:${PORTFOLIO_PROFILE.email}`}>
+            {PORTFOLIO_PROFILE.email}
+          </a>
+        </div>
+      </div>
+    </header>
   );
 };
 

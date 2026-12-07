@@ -1,11 +1,12 @@
 {
-  "name": "piyush-3d-portfolio",
+  "name": "piyush-gupta-portfolio",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "tsc -b && vite build",
+    "fetch-contributions": "node scripts/fetch-contributions.mjs",
+    "build": "node scripts/fetch-contributions.mjs && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },

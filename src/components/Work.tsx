@@ -1,519 +1,278 @@
-import { useState, useCallback, useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
-import "./styles/Work.css";
-import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward, MdClose } from "react-icons/md";
-import { FiExternalLink, FiGithub, FiZap } from "react-icons/fi";
+import { useState } from "react";
+import { PORTFOLIO_PROFILE, ProjectItem, PROJECTS } from "../data/portfolioData";
 
-const projects = [
-  {
-    title: "BNN CS Study Hub (FYCS Library)",
-    category: "Academic Digital Vault & Real-Time Student Portal (107+ Active Users)",
-    role: "Team: Rishikesh Shau (Lead / Primary) • Piyush Gupta (Secondary)",
-    description:
-      "A centralized digital repository and interactive academic portal built for Mumbai University CS students. Serves 107+ active students with 4 semesters of curated syllabus materials, in-browser PDF reader, and real-time Firestore analytics.",
-    tools: "React 19, Vite 7, Firebase Firestore, Firebase Auth, Tailwind CSS 4, Framer Motion, PWA",
-    image: "/assets/project-studyhub.png",
-    link: "https://fycs-study-hub.vercel.app/",
-    github: null,
-    isPrivate: true,
-    hasModal: true,
-    modalType: "studyhub",
-  },
-  {
-    title: "FlashCrush",
-    category: "100% Client-Side File Studio, On-Device AI & Cloud Sync",
-    role: "Lead Full-Stack Engineer & UI/UX Designer",
-    description:
-      "A high-performance, 100% client-side file manipulation powerhouse that compresses, converts, and processes PDFs & images locally using WebAssembly & on-device AI. Guarantees complete data privacy with zero server uploads, offline PWA capability, and seamless Google Drive sync.",
-    tools: "React.js, Vite, WebAssembly (Wasm), ONNX AI, Tesseract OCR, Google Drive API, PWA, IndexedDB",
-    image: "/assets/project-flashcrush.png",
-    link: "https://piyush-flash-crush-files.vercel.app/",
-    github: "https://github.com/piyushgupta122006-design/flash-crush-files",
-    isPrivate: false,
-    hasModal: true,
-    modalType: "flashcrush",
-  },
-  {
-    title: "StressSense",
-    category: "Biometric Telemetry & Stress Monitoring",
-    role: "Full-Stack Prototype Engineer",
-    description:
-      "Real-time physiological telemetry dashboard tracking GSR, pulse metrics, and stress thresholds. Features interactive telemetry graphing, stress analytics, and cross-platform hardware connectivity.",
-    tools: "JavaScript, Telemetry UI, Web Prototype, Android (In Dev)",
-    image: "/assets/project-stresssense.png",
-    link: "https://stress-sense-pvs.vercel.app/",
-    github: null,
-    isPrivate: false,
-    hasModal: false,
-  },
-  {
-    title: "Quick QR Tool",
-    category: "Fast Client-Side QR Generator Utility",
-    role: "Frontend Developer",
-    description:
-      "Lightweight client-side QR generation engine with customizable color palettes, instant SVG/PNG raster downloads, and dynamic URL encoding.",
-    tools: "JavaScript, REST API, Async / Await, Tooling",
-    image: "/assets/project-qr.png",
-    link: "https://piyushgupta122006-design.github.io/QR-Generator/",
-    github: "https://github.com/piyushgupta122006-design/QR-Generator",
-    isPrivate: false,
-    hasModal: false,
-  },
-];
+function renderVisual(visualType: ProjectItem["visualType"]) {
+  switch (visualType) {
+    case "studyhub":
+      return (
+        <div className="vis-study">
+          <div className="doc doc--3"></div>
+          <div className="doc doc--2"></div>
+          <div className="doc doc--1">
+            <i></i>
+            <i></i>
+            <i className="hl"></i>
+            <i></i>
+            <i className="hl hl--b"></i>
+            <i></i>
+            <i></i>
+            <span className="doc__scan"></span>
+          </div>
+          <div className="vis-study__qa glass">
+            <span className="mono">Vault · Semesters 1–4</span>
+            <span className="mono a">107+ Active CS Students</span>
+          </div>
+        </div>
+      );
+
+    case "flashcrush":
+      return (
+        <svg className="vis-svg" viewBox="0 0 420 300">
+          <defs>
+            <linearGradient id="fc-edge" x1="0" x2="1">
+              <stop offset="0" stopColor="#2563EB" />
+              <stop offset="1" stopColor="#7DD3FC" />
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(125,211,252,.07)">
+            <path d="M0 60h420M0 120h420M0 180h420M0 240h420M70 0v300M140 0v300M210 0v300M280 0v300M350 0v300" />
+          </g>
+          <path className="vis-svg__edge" d="M135 150 C 175 150, 185 90, 248 90" stroke="url(#fc-edge)" />
+          <path className="vis-svg__edge vis-svg__edge--b" d="M135 150 C 175 150, 185 210, 248 210" stroke="rgba(125,211,252,.35)" />
+          <path className="vis-svg__edge" d="M26 150 H 72" stroke="rgba(125,211,252,.4)" />
+          <g className="vis-svg__node">
+            <rect x="72" y="128" width="98" height="44" rx="22" />
+            <text x="121" y="154">Wasm / ONNX</text>
+          </g>
+          <g className="vis-svg__node is-ok">
+            <rect x="248" y="68" width="128" height="44" rx="22" />
+            <text x="312" y="94">17+ Tools Ready</text>
+          </g>
+          <g className="vis-svg__node is-sub">
+            <rect x="248" y="188" width="128" height="44" rx="22" />
+            <text x="312" y="214">0ms Server Upload</text>
+          </g>
+          <circle className="vis-svg__pulse" r="4" fill="#F2F7FF">
+            <animateMotion dur="3.2s" repeatCount="indefinite" path="M26 150 H 135 C 175 150, 185 90, 248 90 H 312" />
+          </circle>
+          <text className="vis-svg__label" x="28" y="38">
+            CLIENT-SIDE PDF · OCR · AI STUDIO
+          </text>
+        </svg>
+      );
+
+    case "kairo":
+      return (
+        <div className="vis-kairo">
+          <p className="vis-kairo__prompt mono">kairo &gt; “summarize active workspace &amp; run checklist”</p>
+          <ol className="vis-kairo__pipe">
+            <li style={{ "--i": 0 } as React.CSSProperties}>Trigger</li>
+            <li style={{ "--i": 1 } as React.CSSProperties}>Context</li>
+            <li style={{ "--i": 2 } as React.CSSProperties}>Reason</li>
+            <li style={{ "--i": 3 } as React.CSSProperties}>Tools</li>
+            <li style={{ "--i": 4 } as React.CSSProperties}>Execute</li>
+          </ol>
+          <p className="vis-kairo__out mono">status: in active development · desktop-first core</p>
+        </div>
+      );
+
+    case "stresssense":
+      return (
+        <svg className="vis-svg" viewBox="0 0 420 300">
+          <g stroke="rgba(125,211,252,.07)">
+            <path d="M0 60h420M0 120h420M0 180h420M0 240h420M70 0v300M140 0v300M210 0v300M280 0v300M350 0v300" />
+          </g>
+          <path
+            d="M24 170 H 92 L 116 146 L 138 192 L 164 98 L 190 218 L 216 142 L 242 170 H 310 L 332 138 L 352 170 H 396"
+            fill="none"
+            stroke="#7DD3FC"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle className="vis-svg__pulse" r="4.5" fill="#F2F7FF">
+            <animateMotion
+              dur="3.6s"
+              repeatCount="indefinite"
+              path="M24 170 H 92 L 116 146 L 138 192 L 164 98 L 190 218 L 216 142 L 242 170 H 310 L 332 138 L 352 170 H 396"
+            />
+          </circle>
+          <g className="vis-svg__node is-ok">
+            <rect x="260" y="54" width="132" height="36" rx="18" />
+            <text x="326" y="76">GSR + Pulse Live</text>
+          </g>
+          <text className="vis-svg__label" x="28" y="38">
+            BIOMETRIC TELEMETRY · THRESHOLD ENGINE
+          </text>
+        </svg>
+      );
+
+    case "quickqr":
+      return (
+        <div className="vis-qr">
+          <div className="plane" style={{ "--z": 3 } as React.CSSProperties}>
+            <span className="mono">SVG / PNG raster export</span>
+          </div>
+          <div className="plane" style={{ "--z": 2 } as React.CSSProperties}>
+            <span className="mono">custom color matrices</span>
+          </div>
+          <div className="plane" style={{ "--z": 1 } as React.CSSProperties}>
+            <span className="mono">dynamic payload encoder</span>
+          </div>
+          <div className="plane plane--db" style={{ "--z": 0 } as React.CSSProperties}>
+            <span className="mono">100% client-side DOM</span>
+          </div>
+        </div>
+      );
+  }
+}
 
 const Work = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [activeModal, setActiveModal] = useState<"flashcrush" | "studyhub" | null>(null);
+  const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
 
-  useEffect(() => {
-    if (activeModal) {
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = "";
-      };
-    }
-  }, [activeModal]);
-
-  const goToSlide = useCallback(
-    (index: number) => {
-      if (isAnimating) return;
-      setIsAnimating(true);
-      setCurrentIndex(index);
-      setTimeout(() => setIsAnimating(false), 500);
-    },
-    [isAnimating]
-  );
-
-  const goToPrev = useCallback(() => {
-    const newIndex =
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
-
-  const goToNext = useCallback(() => {
-    const newIndex =
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
-
-  const touchStartX = useRef<number | null>(null);
-  const touchStartY = useRef<number | null>(null);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null || touchStartY.current === null) return;
-    const touchEndX = e.changedTouches[0].clientX;
-    const touchEndY = e.changedTouches[0].clientY;
-
-    const diffX = touchStartX.current - touchEndX;
-    const diffY = touchStartY.current - touchEndY;
-
-    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
-      if (diffX > 0) {
-        goToNext();
-      } else {
-        goToPrev();
-      }
-    }
-
-    touchStartX.current = null;
-    touchStartY.current = null;
+  const toggleProject = (id: string) => {
+    setOpenMap((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
-    <div className="work-section" id="work">
-      <div className="work-container">
-        <div className="work-badge-top">
-          <span>🚀 PRODUCTION APPS &amp; TOOLS</span>
-        </div>
-        <h2>
-          FEATURED <span>PROJECTS ✦</span>
-        </h2>
+    <section className="section projects" id="projects" aria-labelledby="projects-title">
+      <div className="container">
+        <header className="section-head">
+          <p className="section-index" data-reveal>
+            <b>03</b> Selected work
+          </p>
+          <h2 className="section-title" id="projects-title" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
+            Products shipped, and <em>what’s next.</em>
+          </h2>
+          <p className="section-lede" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
+            Practical software engineered around clear constraints — offline privacy in WebAssembly,
+            campus-scale utility, and desktop-native AI assistance.
+          </p>
+        </header>
 
-        <div className="carousel-wrapper">
-          {/* Navigation Arrows */}
-          <button
-            className="carousel-arrow carousel-arrow-left"
-            onClick={goToPrev}
-            aria-label="Previous project"
-            data-cursor="disable"
-          >
-            <MdArrowBack />
-          </button>
-          <button
-            className="carousel-arrow carousel-arrow-right"
-            onClick={goToNext}
-            aria-label="Next project"
-            data-cursor="disable"
-          >
-            <MdArrowForward />
-          </button>
+        <div className="work">
+          {PROJECTS.map((project) => {
+            const isOpen = !!openMap[project.id];
+            return (
+              <article
+                key={project.id}
+                className={`case${project.flip ? " case--flip" : ""}`}
+                data-reveal
+                aria-labelledby={`${project.id}-title`}
+              >
+                <div className="case__visual" data-tilt aria-hidden="true">
+                  {renderVisual(project.visualType)}
+                </div>
 
-          {/* Slides */}
-          <div
-            className="carousel-track-container"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            <div
-              className="carousel-track"
-              style={{
-                transform: `translateX(-${currentIndex * 100}%)`,
-              }}
-            >
-              {projects.map((project, index) => (
-                <div className="carousel-slide" key={index}>
-                  <div className="carousel-neo-card">
+                <div className="case__body">
+                  <p className="case__kicker mono">
+                    <span>{project.number}</span> {project.kicker}
+                    {project.statusBadge && (
+                      <span className="case__status">{project.statusBadge}</span>
+                    )}
+                  </p>
 
+                  <h3 className="case__title" id={`${project.id}-title`}>
+                    {project.title}
+                    {project.subtitle && <span className="case__sub">{project.subtitle}</span>}
+                  </h3>
 
-                    <div className="carousel-content">
-                      <div className="carousel-info">
-                        <div className="carousel-number-box">
-                          <span>0{index + 1}</span>
-                        </div>
-                        <div className="carousel-details">
-                          <h4>{project.title}</h4>
-                          <p className="carousel-category">
-                            {project.category}
-                          </p>
-                          <div className="carousel-role-tag">
-                            <span>👤 {project.role}</span>
-                          </div>
+                  <p className="case__problem">{project.problem}</p>
 
-                          <p className="carousel-description">
-                            {project.description}
-                          </p>
+                  <ul className="case__metrics" role="list">
+                    {project.metrics.map((metric, idx) => (
+                      <li key={idx}>
+                        <b>{metric.value}</b>
+                        <span>{metric.label}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                          <div className="carousel-tools">
-                            <span className="tools-label">TECH STACK</span>
-                            <div className="carousel-tools-pills">
-                              {project.tools.split(",").map((tool, tIdx) => (
-                                <span className="neo-tool-pill" key={tIdx}>
-                                  {tool.trim()}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
+                  <ul className="tags" role="list">
+                    {project.tags.map((tag) => (
+                      <li className="tag" key={tag}>
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
 
-                          {/* Action Buttons Row */}
-                          <div className="carousel-actions-row">
-                            <a
-                              href={project.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="neo-btn-action neo-btn-live"
-                              data-cursor="disable"
-                            >
-                              <span>Live App</span>
-                              <FiExternalLink />
-                            </a>
+                  <button
+                    className="case__toggle"
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`${project.id}-more`}
+                    onClick={() => toggleProject(project.id)}
+                  >
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-plus" />
+                    </svg>
+                    {isOpen ? " Close case study" : " Case study"}
+                  </button>
 
-                            {project.github && (
-                              <a
-                                href={project.github}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="neo-btn-action neo-btn-github"
-                                data-cursor="disable"
-                              >
-                                <FiGithub />
-                                <span>Code</span>
-                              </a>
-                            )}
-
-                            {project.isPrivate && (
-                              <div className="private-repo-badge">
-                                <span>🔒 Academic Private Repo</span>
-                              </div>
-                            )}
-
-                            {project.hasModal && (
-                              <button
-                                type="button"
-                                className="neo-btn-action neo-btn-spec"
-                                onClick={() =>
-                                  setActiveModal(
-                                    project.modalType as "flashcrush" | "studyhub"
-                                  )
-                                }
-                                data-cursor="disable"
-                              >
-                                <FiZap />
-                                <span>
-                                  {project.modalType === "flashcrush"
-                                    ? "17+ Tools & Spec"
-                                    : "Vault Spec & Features"}
-                                </span>
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="carousel-image-wrapper">
-                        <WorkImage
-                          image={project.image}
-                          alt={project.title}
-                          link={project.link}
-                        />
-                      </div>
+                  <div className={`case__more${isOpen ? " is-open" : ""}`} id={`${project.id}-more`}>
+                    <div>
+                      <h4 className="mono">{project.detailsHeading}</h4>
+                      <ul>
+                        {project.details.map((line, i) => (
+                          <li key={i}>{line}</li>
+                        ))}
+                      </ul>
+                      {project.note && <p className="case__note mono">{project.note}</p>}
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Dot Indicators & Mobile Navigation */}
-          <div className="carousel-nav-bar">
-            <button
-              className="carousel-nav-btn mobile-arrow"
-              onClick={goToPrev}
-              aria-label="Previous project"
-              data-cursor="disable"
-            >
-              <MdArrowBack />
-            </button>
-            <div className="carousel-dots">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  className={`carousel-dot ${
-                    index === currentIndex ? "carousel-dot-active" : ""
-                  }`}
-                  onClick={() => goToSlide(index)}
-                  aria-label={`Go to project ${index + 1}`}
-                  data-cursor="disable"
-                />
-              ))}
-            </div>
-            <button
-              className="carousel-nav-btn mobile-arrow"
-              onClick={goToNext}
-              aria-label="Next project"
-              data-cursor="disable"
-            >
-              <MdArrowForward />
-            </button>
-          </div>
+                  {(project.liveUrl || project.repoUrl) && (
+                    <div className="case__links">
+                      {project.liveUrl && (
+                        <a
+                          className="btn btn--ghost btn--small"
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <svg aria-hidden="true">
+                            <use href="#i-ext" />
+                          </svg>
+                          Live app
+                        </a>
+                      )}
+                      {project.repoUrl && (
+                        <a
+                          className="btn btn--ghost btn--small"
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <svg aria-hidden="true">
+                            <use href="#i-github" />
+                          </svg>
+                          Repository
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
+
+        <p className="work__more" data-reveal>
+          <a
+            className="link-u"
+            href={`${PORTFOLIO_PROFILE.links.github}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            More repositories on GitHub{" "}
+            <svg className="icon" aria-hidden="true">
+              <use href="#i-arrow" />
+            </svg>
+          </a>
+        </p>
       </div>
-
-      {/* BNN CS Study Hub Architecture & Vault Modal */}
-      {activeModal === "studyhub" &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div className="project-modal-overlay" onClick={() => setActiveModal(null)}>
-            <div
-              className="project-modal-card neo-window-card"
-              onClick={(e) => e.stopPropagation()}
-            >
-
-                <button
-                  className="modal-close-btn"
-                  onClick={() => setActiveModal(null)}
-                  aria-label="Close modal"
-                >
-                  <MdClose />
-                </button>
-
-              <div className="project-modal-body">
-                <div className="modal-header-badge">
-                  <span className="neo-badge-pink">⚡ ACADEMIC PLATFORM ARCHITECTURE</span>
-                </div>
-                <h3 className="modal-title">BNN CS Study Hub (FYCS Library)</h3>
-                <p className="modal-subtitle">
-                  Academic Digital Vault &bull; 107+ Active CS Students &bull; Real-Time Firestore Engine
-                </p>
-
-                {/* Feature Grid */}
-                <div className="modal-tools-grid">
-                  <div className="modal-tool-box">
-                    <h4>📚 Semester-Wise Academic Vault</h4>
-                    <ul>
-                      <li><strong>4 Semesters Covered:</strong> Full syllabus materials for FYCS &amp; SYCS batches.</li>
-                      <li><strong>Fast In-Browser PDF Reader:</strong> Integrated `pdfjs-dist` for instant document viewing.</li>
-                      <li><strong>Curated Notes &amp; Practicals:</strong> Subject-wise unit notes, assignments &amp; Mumbai Univ PYQs.</li>
-                    </ul>
-                  </div>
-
-                  <div className="modal-tool-box">
-                    <h4>🔐 Google Auth &amp; Granular RBAC</h4>
-                    <ul>
-                      <li><strong>One-Tap OAuth Sign-In:</strong> Secure student authentication via Firebase Auth.</li>
-                      <li><strong>Role-Based Access Control:</strong> Strict segregation between Admin &amp; Student permissions.</li>
-                      <li><strong>Security &amp; Audit Logs:</strong> Automated downloader tracking and access moderation.</li>
-                    </ul>
-                  </div>
-
-                  <div className="modal-tool-box full-width">
-                    <h4>📊 Visitor &amp; Download Analytics Engine</h4>
-                    <ul>
-                      <li><strong>Firestore Atomic Counters:</strong> Real-time tracking of resource downloads &amp; active student sessions.</li>
-                      <li><strong>Material Popularity Metrics:</strong> Identifies high-demand study topics before exams.</li>
-                      <li><strong>Progressive Web App (PWA):</strong> Vite 7 service worker caching for offline access on mobile devices.</li>
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Metrics Row */}
-                <div className="modal-metrics-row">
-                  <div className="modal-metric-card">
-                    <span className="metric-num">107+</span>
-                    <span className="metric-lbl">Active Students</span>
-                  </div>
-                  <div className="modal-metric-card">
-                    <span className="metric-num">4 Semesters</span>
-                    <span className="metric-lbl">Curriculum Vault</span>
-                  </div>
-                  <div className="modal-metric-card">
-                    <span className="metric-num">0 ms</span>
-                    <span className="metric-lbl">PDF Reader Delay</span>
-                  </div>
-                  <div className="modal-metric-card">
-                    <span className="metric-num">Real-Time</span>
-                    <span className="metric-lbl">Firestore Sync</span>
-                  </div>
-                </div>
-
-                {/* Modal Footer Actions */}
-                <div className="modal-footer-actions">
-                  <a
-                    href="https://fycs-study-hub.vercel.app/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="neo-btn-action neo-btn-live"
-                  >
-                    <span>Launch BNN CS Study Hub</span>
-                    <FiExternalLink />
-                  </a>
-                  <div className="private-repo-badge">
-                    <span>🔒 Academic Private Repo</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
-
-      {/* FlashCrush Architecture & 17+ Tools Modal */}
-      {activeModal === "flashcrush" &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div className="project-modal-overlay" onClick={() => setActiveModal(null)}>
-            <div
-              className="project-modal-card neo-window-card"
-              onClick={(e) => e.stopPropagation()}
-            >
-
-                <button
-                  className="modal-close-btn"
-                  onClick={() => setActiveModal(null)}
-                  aria-label="Close modal"
-                >
-                  <MdClose />
-                </button>
-
-              <div className="project-modal-body">
-                <div className="modal-header-badge">
-                  <span className="neo-badge-pink">⚡ PRODUCTION SYSTEM BREAKDOWN</span>
-                </div>
-                <h3 className="modal-title">FlashCrush — High-Performance File Suite</h3>
-                <p className="modal-subtitle">
-                  100% Client-Side WebAssembly Processing &bull; Zero Server Latency &bull; On-Device AI
-                </p>
-
-                {/* Tools Categories */}
-                <div className="modal-tools-grid">
-                  <div className="modal-tool-box">
-                    <h4>📄 8+ PDF Super-Tools</h4>
-                    <ul>
-                      <li><strong>Lossless PDF Compressor:</strong> Up to 80% size reduction via custom DPI algorithms.</li>
-                      <li><strong>PDF Merge &amp; Splitter:</strong> Drag-and-drop page organizer &amp; ZIP export.</li>
-                      <li><strong>PDF to Image:</strong> 300 DPI high-res page rendering to JPG/PNG/WebP.</li>
-                      <li><strong>AES-256 Security:</strong> Password encryption, unlocking &amp; watermark removal.</li>
-                      <li><strong>In-Browser OCR:</strong> Optical Character Recognition supporting 12+ languages.</li>
-                    </ul>
-                  </div>
-
-                  <div className="modal-tool-box">
-                    <h4>🖼️ 7+ Image Power Tools</h4>
-                    <ul>
-                      <li><strong>Target KB Compressor:</strong> Exact byte-targeting with before/after preview.</li>
-                      <li><strong>Bulk Image Compressor:</strong> Batch processes 20&ndash;50+ files with ZIP package.</li>
-                      <li><strong>Multi-Format Converter:</strong> JPG, PNG, WebP, AVIF, SVG, BMP &amp; GIF.</li>
-                      <li><strong>On-Device AI BG Remover:</strong> ONNX Runtime WebAssembly segmentation.</li>
-                      <li><strong>Passport / Exam Studio:</strong> Standard dimensions for Passports, Visas &amp; SSC.</li>
-                    </ul>
-                  </div>
-
-                  <div className="modal-tool-box full-width">
-                    <h4>📱 Cloud &amp; Offline Architecture</h4>
-                    <ul>
-                      <li><strong>IndexedDB Offline Vault:</strong> 100% private in-browser persistent file history without tracking.</li>
-                      <li><strong>Google Drive Sync:</strong> Seamless OAuth 2.0 integration to import &amp; backup directly to cloud.</li>
-                      <li><strong>Progressive Web App (PWA):</strong> Service Worker caching for complete offline native app installation.</li>
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Metrics Row */}
-                <div className="modal-metrics-row">
-                  <div className="modal-metric-card">
-                    <span className="metric-num">17+</span>
-                    <span className="metric-lbl">Power Tools</span>
-                  </div>
-                  <div className="modal-metric-card">
-                    <span className="metric-num">0 ms</span>
-                    <span className="metric-lbl">Server Upload Delay</span>
-                  </div>
-                  <div className="modal-metric-card">
-                    <span className="metric-num">100%</span>
-                    <span className="metric-lbl">Data Confidentiality</span>
-                  </div>
-                  <div className="modal-metric-card">
-                    <span className="metric-num">$0 / mo</span>
-                    <span className="metric-lbl">Server Compute Cost</span>
-                  </div>
-                </div>
-
-                {/* Modal Footer Actions */}
-                <div className="modal-footer-actions">
-                  <a
-                    href="https://piyush-flash-crush-files.vercel.app/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="neo-btn-action neo-btn-live"
-                  >
-                    <span>Launch FlashCrush Web App</span>
-                    <FiExternalLink />
-                  </a>
-                  <a
-                    href="https://github.com/piyushgupta122006-design/flash-crush-files"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="neo-btn-action neo-btn-github"
-                  >
-                    <FiGithub />
-                    <span>GitHub Repository</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
-    </div>
+    </section>
   );
 };
 
 export default Work;
-
-
-
