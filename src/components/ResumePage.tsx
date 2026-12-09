@@ -29,7 +29,7 @@ const ResumePage = ({ onBack }: ResumePageProps) => {
             href="/resume.pdf"
             download="Piyush_Gupta_Resume.pdf"
           >
-            Download existing PDF
+            Download Resume PDF
           </a>
           <button
             className="btn btn--primary btn--small"
@@ -191,7 +191,7 @@ const ResumePage = ({ onBack }: ResumePageProps) => {
       </article>
 
       <p className="r-note">
-        Use “Save as PDF / Print” above for a formatted print sheet, or download the existing static PDF copy.
+        Use “Save as PDF / Print” above for a formatted print sheet, or click “Download Resume PDF” for the direct PDF copy.
       </p>
     </main>
   );
