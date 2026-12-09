@@ -2,10 +2,9 @@ import { PORTFOLIO_PROFILE, TICKER_ITEMS } from "../data/portfolioData";
 
 interface LandingProps {
   isReady: boolean;
-  onOpenResume: () => void;
 }
 
-const Landing = ({ isReady, onOpenResume }: LandingProps) => {
+const Landing = ({ isReady }: LandingProps) => {
   return (
     <section
       className={`hero${isReady ? " is-ready" : ""}`}
@@ -64,9 +63,7 @@ const Landing = ({ isReady, onOpenResume }: LandingProps) => {
           </h1>
 
           <p className="hero__lede" data-reveal style={{ "--d": 4 } as React.CSSProperties}>
-            I build <em>intelligent systems</em>, privacy-first WebAssembly utilities, and fast web
-            platforms — from campus academic portals used by 107+ peers to{" "}
-            <em>Kairo</em>, a desktop-first AI assistant currently in development.
+            {PORTFOLIO_PROFILE.lede}
           </p>
 
           <div className="hero__ctas" data-reveal style={{ "--d": 5 } as React.CSSProperties}>
@@ -78,12 +75,10 @@ const Landing = ({ isReady, onOpenResume }: LandingProps) => {
             </a>
             <a
               className="btn btn--ghost"
-              href="/resume"
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               data-magnetic
-              onClick={(e) => {
-                e.preventDefault();
-                onOpenResume();
-              }}
             >
               View Resume
               <svg aria-hidden="true">

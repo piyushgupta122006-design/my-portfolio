@@ -80,7 +80,7 @@ const TechStack = () => {
 
           <section className="panel panel--wide panel--fund" data-reveal aria-labelledby="sk-cs">
             <h3 className="panel__title" id="sk-cs">
-              <span className="mono">06</span> Fundamentals
+              <span className="mono">04</span> Fundamentals
             </h3>
             <p className="fund">
               {CS_FUNDAMENTALS.map((item, idx) => (

@@ -46,11 +46,11 @@ function renderVisual(visualType: ProjectItem["visualType"]) {
           </g>
           <g className="vis-svg__node is-ok">
             <rect x="248" y="68" width="128" height="44" rx="22" />
-            <text x="312" y="94">17+ Tools Ready</text>
+            <text x="312" y="94">29+ Tools Ready</text>
           </g>
           <g className="vis-svg__node is-sub">
             <rect x="248" y="188" width="128" height="44" rx="22" />
-            <text x="312" y="214">0ms Server Upload</text>
+            <text x="312" y="214">Zero Upload + P2P</text>
           </g>
           <circle className="vis-svg__pulse" r="4" fill="#F2F7FF">
             <animateMotion dur="3.2s" repeatCount="indefinite" path="M26 150 H 135 C 175 150, 185 90, 248 90 H 312" />
@@ -64,15 +64,15 @@ function renderVisual(visualType: ProjectItem["visualType"]) {
     case "kairo":
       return (
         <div className="vis-kairo">
-          <p className="vis-kairo__prompt mono">kairo &gt; “summarize active workspace &amp; run checklist”</p>
+          <p className="vis-kairo__prompt mono">kairo &gt; “cpu health · ram · local Q&amp;A”</p>
           <ol className="vis-kairo__pipe">
-            <li style={{ "--i": 0 } as React.CSSProperties}>Trigger</li>
-            <li style={{ "--i": 1 } as React.CSSProperties}>Context</li>
-            <li style={{ "--i": 2 } as React.CSSProperties}>Reason</li>
-            <li style={{ "--i": 3 } as React.CSSProperties}>Tools</li>
-            <li style={{ "--i": 4 } as React.CSSProperties}>Execute</li>
+            <li style={{ "--i": 0 } as React.CSSProperties}>Telemetry</li>
+            <li style={{ "--i": 1 } as React.CSSProperties}>CPU/RAM</li>
+            <li style={{ "--i": 2 } as React.CSSProperties}>Context</li>
+            <li style={{ "--i": 3 } as React.CSSProperties}>Remind</li>
+            <li style={{ "--i": 4 } as React.CSSProperties}>Local Q&amp;A</li>
           </ol>
-          <p className="vis-kairo__out mono">status: in active development · desktop-first core</p>
+          <p className="vis-kairo__out mono">in development · python 77.8% · typescript 18.8%</p>
         </div>
       );
 
@@ -98,11 +98,11 @@ function renderVisual(visualType: ProjectItem["visualType"]) {
             />
           </circle>
           <g className="vis-svg__node is-ok">
-            <rect x="260" y="54" width="132" height="36" rx="18" />
-            <text x="326" y="76">GSR + Pulse Live</text>
+            <rect x="234" y="54" width="162" height="36" rx="18" />
+            <text x="315" y="76">Load: Low | Mod | High</text>
           </g>
           <text className="vis-svg__label" x="28" y="38">
-            BIOMETRIC TELEMETRY · THRESHOLD ENGINE
+            KEYSTROKE RHYTHM · COGNITIVE LOAD
           </text>
         </svg>
       );

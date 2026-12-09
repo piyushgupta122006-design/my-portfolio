@@ -1,5 +1,5 @@
 import {
-  CREDENTIAL_SLOTS,
+  CERTIFICATIONS,
   EDUCATION_ENTRIES,
   EXPERIENCE_ENTRIES,
   PORTFOLIO_PROFILE,
@@ -16,34 +16,34 @@ const Career = () => {
               <b>05</b> Recognition &amp; standing
             </p>
             <h2 className="section-title" id="honors-title" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
-              Currently building, <em>on the record.</em>
+              Verified credentials, <em>on the record.</em>
             </h2>
           </header>
 
           <div className="wall">
             <article className="honor honor--hero" data-reveal>
               <p className="honor__label" aria-hidden="true">
-                SYCS
+                7.73
               </p>
               <div className="honor__body">
-                <p className="mono">B.Sc. Computer Science · BNN College</p>
-                <h3>Second Year Undergraduate</h3>
+                <p className="mono">B.Sc. Computer Science · BNN College (SYCS)</p>
+                <h3>Upward Academic Progression</h3>
                 <p>
-                  Pursuing B.Sc. CS (2025–2028) at BNN College, Bhiwandi (University of Mumbai) while
-                  actively shipping campus platforms and on-device web tools.
+                  Consistent semester-over-semester SGPA growth across Mumbai University coursework:
+                  Sem 1 (7.09) → Sem 2 (7.27) → Sem 3 (7.73 SGPA), alongside 5+ shipped platforms.
                 </p>
               </div>
             </article>
 
             <article className="honor honor--tall" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
               <p className="honor__label" aria-hidden="true">
-                107+
+                29+
               </p>
               <div className="honor__body">
-                <p className="mono">Campus Adoption</p>
-                <h3>Real Student Impact</h3>
-                <p>Co-built BNN CS Study Hub serving 107+ peers across 4 curriculum semesters.</p>
-                <a className="link-u mono" href="#studyhub-title">
+                <p className="mono">Flash Crush Studio</p>
+                <h3>100% On-Device Suite</h3>
+                <p>Zero-upload PDF, ONNX background removal, OCR, and P2P Drop running in WebAssembly.</p>
+                <a className="link-u mono" href="#flashcrush-title">
                   See project ↗
                 </a>
               </div>
@@ -51,43 +51,51 @@ const Career = () => {
 
             <article className="honor" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
               <p className="honor__label" aria-hidden="true">
-                AI
+                IBM
               </p>
               <div className="honor__body">
-                <p className="mono">Active R&amp;D</p>
-                <h3>Kairo AI Assistant</h3>
-                <p>Desktop-first AI workflow companion currently in active development.</p>
+                <p className="mono">Credly Verified · Feb 2026</p>
+                <h3>AI Fundamentals</h3>
+                <p>IBM SkillsBuild certified in Artificial Intelligence, Process Controls &amp; Communication.</p>
+                <a
+                  className="link-u mono"
+                  href="https://www.credly.com/badges/fab13010-9ab5-4bc5-a4b9-71d39992a685"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Verify badge ↗
+                </a>
               </div>
             </article>
 
             <article className="honor honor--code" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
               <div className="honor__body">
                 <p className="mono">Production &amp; Deployment Snapshot</p>
-                <h3>Shipping across web, Wasm &amp; cloud</h3>
+                <h3>Shipping across web, Wasm &amp; desktop</h3>
                 <p className="honor__fine mono">
                   Live builds hosted on Vercel &amp; open-source repositories on GitHub
                 </p>
               </div>
               <ul className="scores" role="list">
                 <li>
-                  <span className="mono">Study Hub</span>
-                  <b>107+</b>
-                  <small>active students</small>
-                </li>
-                <li>
-                  <span className="mono">FlashCrush</span>
-                  <b>17+</b>
+                  <span className="mono">Flash Crush</span>
+                  <b>29+</b>
                   <small>client-side tools</small>
                 </li>
                 <li>
-                  <span className="mono">Privacy</span>
-                  <b>100%</b>
-                  <small>Wasm &amp; ONNX</small>
+                  <span className="mono">Study Hub</span>
+                  <b>107+</b>
+                  <small>active peers</small>
                 </li>
                 <li>
-                  <span className="mono">Current Focus</span>
+                  <span className="mono">Sem 3 SGPA</span>
+                  <b>7.73</b>
+                  <small>B.Sc. CS (SYCS)</small>
+                </li>
+                <li>
+                  <span className="mono">Active R&amp;D</span>
                   <b>Kairo</b>
-                  <small>desktop AI (dev)</small>
+                  <small>desktop telemetry AI</small>
                 </li>
               </ul>
               <p className="honor__links">
@@ -167,16 +175,28 @@ const Career = () => {
 
             <div className="certs" aria-labelledby="certs-title">
               <h3 className="certs__title" id="certs-title" data-reveal>
-                Academic &amp; Credentials <span className="mono">SYCS</span>
+                Certifications &amp; Details <span className="mono">SYCS</span>
               </h3>
               <ul className="certs__list" role="list">
-                {CREDENTIAL_SLOTS.map((slot) => (
-                  <li data-reveal key={slot.group}>
-                    <span className="mono">{slot.group}</span>
+                {CERTIFICATIONS.map((group) => (
+                  <li data-reveal key={group.group}>
+                    <span className="mono">{group.group}</span>
                     <div>
-                      {slot.items.map((item) => (
-                        <span key={item}>{item}</span>
-                      ))}
+                      {group.items.map((item) =>
+                        item.url ? (
+                          <a
+                            key={item.label}
+                            className="link-u"
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {item.label}
+                          </a>
+                        ) : (
+                          <span key={item.label}>{item.label}</span>
+                        )
+                      )}
                     </div>
                   </li>
                 ))}

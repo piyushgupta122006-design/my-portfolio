@@ -213,9 +213,20 @@ const Navbar = ({ onOpenResume }: NavbarProps) => {
           </ol>
         </nav>
         <div className="mobile-menu__foot">
-          <a className="btn btn--primary" href="/resume" onClick={handleResumeClick}>
-            View Resume
-          </a>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+            <a className="btn btn--primary" href="/resume" onClick={handleResumeClick}>
+              Resume Page
+            </a>
+            <a
+              className="btn btn--ghost"
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => closeMenu(false)}
+            >
+              View PDF ↗
+            </a>
+          </div>
           <a className="mono link-u" href={`mailto:${PORTFOLIO_PROFILE.email}`}>
             {PORTFOLIO_PROFILE.email}
           </a>

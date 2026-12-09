@@ -40,7 +40,7 @@ const MainContainer = ({ isReady, onOpenResume }: MainContainerProps) => {
       <Navbar onOpenResume={onOpenResume} />
 
       <main id="main">
-        <Landing isReady={isReady} onOpenResume={onOpenResume} />
+        <Landing isReady={isReady} />
         <About />
         <CommitHeatmap />
         <Work />

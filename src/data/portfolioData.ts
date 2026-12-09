@@ -18,7 +18,7 @@ export interface ProjectItem {
   note?: string;
   liveUrl?: string;
   repoUrl?: string;
-  visualType: "studyhub" | "flashcrush" | "kairo" | "stresssense" | "quickqr";
+  visualType: "flashcrush" | "studyhub" | "kairo" | "stresssense" | "quickqr";
   flip?: boolean;
 }
 
@@ -37,175 +37,193 @@ export interface SkillGroup {
   skills: SkillEntry[];
 }
 
+export interface CredentialLink {
+  label: string;
+  url?: string;
+}
+
+export interface CredentialGroup {
+  group: string;
+  items: CredentialLink[];
+}
+
 export const PORTFOLIO_PROFILE = {
   initials: "PG",
   firstName: "Piyush",
   lastName: "Gupta",
   fullName: "Piyush Gupta",
   headlineStatus: "BSc CS (SYCS) · Full-Stack & AI Builder · Open for Roles",
-  eyebrow: "AI · Full-Stack · Client-Side Systems",
-  lede: "I build fast web platforms, privacy-first WebAssembly utilities, and intelligent software — from campus academic portals adopted by 107+ peers to Kairo, a desktop-first AI assistant currently in active development.",
+  eyebrow: "AI · Full-Stack · Client-Side WebAssembly",
+  lede: "Computer Science undergraduate (SYCS) specializing in full-stack web engineering, client-side WebAssembly studios, and AI-integrated tools — building 5+ shipped platforms alongside Kairo, a desktop-first AI & telemetry assistant.",
   portraitImage: "/assets/about-back.jpg",
-  portraitAlt: "Stylized blue portrait illustration of Piyush Gupta working with neural networks and modern UI telemetry",
+  portraitAlt:
+    "Stylized blue portrait illustration of Piyush Gupta working with neural networks and modern UI telemetry",
   portraitFigureLabel: "Fig. 01",
-  portraitCaption: "BSc CS (SYCS) · 20 y/o Builder",
-  chipA: { kicker: "BNN CS Study Hub", label: "107+ Active Peers" },
+  portraitCaption: "BSc CS (SYCS) · Sem 3 SGPA 7.73",
+  chipA: { kicker: "Flash Crush", label: "29+ Local Wasm & AI Tools" },
   chipB: { kicker: "Kairo AI Assistant", label: "In Development" },
   email: "piyushgupta122006@gmail.com",
   phoneDisplay: "+91 8928867564",
   phoneHref: "tel:+918928867564",
   githubUsername: "piyushgupta122006-design",
-  location: "Bhiwandi / Mumbai, India",
+  location: "Bhiwandi, Maharashtra, India",
   degree: "B.Sc. Computer Science",
-  yearBadge: "Second Year (SYCS) · 2025–2028",
+  yearBadge: "SYCS (2025 – Ongoing · 2028 Expected)",
   college: "BNN College, Bhiwandi (University of Mumbai)",
+  sgpaSummary: "Sem 1: 7.09 · Sem 2: 7.27 · Sem 3: 7.73 SGPA",
+  careerObjective:
+    "Computer Science undergraduate (SYCS) specializing in full-stack web engineering, client-side WebAssembly studios, and AI-integrated tools, with 5+ shipped projects spanning React/Firebase platforms, on-device Wasm systems, and Python desktop telemetry. Seeking an internship or entry-level software engineering role to deliver reliable, production-grade code.",
+  strengths: "Quick Learner, Structured Problem Solving, End-to-End Practical Execution",
+  languagesSpoken: "English, Hindi",
   links: {
     github: "https://github.com/piyushgupta122006-design",
     linkedin: "https://www.linkedin.com/in/piyush-gupta-377694335/",
     youtube: "https://www.youtube.com/@SigmaHaddi-n5k",
     instagram: "https://www.instagram.com/gpiyush66/",
     vercel: "https://vercel.com/piyush-guptas-projects-b1f6f8f9",
+    portfolioPrimary: "https://my-portfolio-piyushgupta.vercel.app/",
+    portfolioSecondary: "https://piyushgupta-dev.vercel.app/",
   },
 };
 
 export const TICKER_ITEMS = [
-  { bold: "SYCS", label: "B.Sc. Computer Science (2nd Year)" },
-  { bold: "107+", label: "Study Hub active student users" },
-  { bold: "17+", label: "Wasm & AI tools in FlashCrush" },
+  { bold: "7.73", label: "Sem 3 SGPA · B.Sc. Computer Science" },
+  { bold: "29+", label: "Local Wasm & AI tools in Flash Crush" },
+  { bold: "107+", label: "BNN CS Study Hub active peers" },
   { bold: "100%", label: "Client-side on-device privacy" },
-  { bold: "Kairo", label: "Desktop-first AI (in development)" },
-  { bold: "5", label: "Full-stack & AI systems" },
+  { bold: "IBM", label: "SkillsBuild AI Fundamentals certified" },
+  { bold: "Kairo", label: "Desktop telemetry & AI (in dev)" },
 ];
 
 export const ENGINEERING_PRINCIPLES = [
   {
     roman: "i.",
     title: "Compute on the client first",
-    body: "Offloading PDF processing, OCR, and AI inference to WebAssembly & ONNX removes server latency and keeps user files 100% private.",
+    body: "Offloading PDF compression, ONNX background removal, OCR, and P2P transfers to WebAssembly removes server latency and guarantees 100% file privacy.",
   },
   {
     roman: "ii.",
     title: "Build for real peers",
-    body: "Software gets sharper when 100+ classmates depend on it during exam week — clarity, mobile speed, and role-safe access matter more than hype.",
+    body: "Software gets sharper when 100+ classmates rely on it across 4 semesters — structured syllabus access, fast search, and real-time Firestore analytics.",
   },
   {
     roman: "iii.",
-    title: "Design the desktop workflow",
-    body: "With Kairo AI currently under development, the focus is making AI assistance feel native to a developer's desktop rather than trapped in browser tabs.",
+    title: "Instrument desktop workflows",
+    body: "With Kairo AI currently in development, the goal is unifying real-time CPU/RAM diagnostics, smart reminders, and local Q&A natively on desktop.",
   },
 ];
 
 export const MILESTONES = [
   {
+    date: "2021 – 2024",
+    text: "Completed SSC (60.40%) at Seth Jugilal Poddar English Medium High School and HSC Science at BNN College, Bhiwandi.",
+  },
+  {
     date: "2025 – 2028",
-    text: "Enrolled in B.Sc. Computer Science at BNN College, Bhiwandi (University of Mumbai) — currently in Second Year (SYCS).",
+    text: "Pursuing B.Sc. Computer Science at BNN College (SYCS) with steady academic growth: Sem 1 (7.09), Sem 2 (7.27), Sem 3 (7.73 SGPA).",
   },
   {
-    date: "2025",
-    text: "Co-built and launched BNN CS Study Hub with role-based Firestore analytics, serving 107+ active CS students across 4 semesters.",
-  },
-  {
-    date: "2026",
-    text: "Shipped FlashCrush (17+ client-side Wasm & ONNX tools), StressSense biometric prototype, and Quick QR Tool.",
+    date: "2025 – 2026",
+    text: "Shipped Flash Crush (29+ client-side tools), BNN CS Study Hub (107+ peers), StressSense, and QR Code Generator while earning 3 IBM SkillsBuild Credly badges.",
   },
   {
     date: "Current",
-    text: "Engineering Kairo AI Assistant — a desktop-first AI workflow companion currently in active development.",
+    text: "Developing Kairo AI Assistant (Python & TypeScript) — desktop-first system telemetry, reminders, and local Q&A workflows.",
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "studyhub",
-    number: "01",
-    title: "BNN CS Study Hub",
-    subtitle: "FYCS & SYCS Digital Library",
-    kicker: "Full-Stack · EdTech · Production",
-    problem:
-      "Students waste critical study time hunting through scattered WhatsApp forwards for notes and PYQs. BNN CS Study Hub unifies 4 semesters of curriculum in an installable PWA.",
-    metrics: [
-      { value: "107+", label: "active student users" },
-      { value: "4 Semesters", label: "structured syllabus vault" },
-      { value: "0 ms", label: "in-browser PDF reader lag" },
-    ],
-    tags: ["React 19", "Vite 7", "Firebase Firestore", "Firebase Auth", "Tailwind CSS 4", "PWA"],
-    detailsHeading: "Architecture & impact",
-    details: [
-      "Co-engineered with Rishikesh Shau (Lead / Primary) with Piyush Gupta as Secondary Developer & contributor.",
-      "Integrated Google One-Tap OAuth & strict Admin/Student RBAC rules in Firebase Firestore.",
-      "Built in-browser PDF reading via pdfjs-dist, atomic download popularity counters, and offline PWA caching.",
-    ],
-    note: "Academic source repository is private; live platform is publicly accessible.",
-    liveUrl: "https://fycs-study-hub.vercel.app/",
-    visualType: "studyhub",
-  },
-  {
     id: "flashcrush",
-    number: "02",
-    title: "FlashCrush",
-    subtitle: "100% Client-Side File & AI Studio",
-    kicker: "WebAssembly · On-Device AI · PWA",
+    number: "01",
+    title: "Flash Crush",
+    subtitle: "Client-Side File Studio & On-Device AI",
+    kicker: "WebAssembly · ONNX AI · PWA",
     problem:
-      "Online PDF and image utilities upload sensitive documents to remote servers and paywall basic batch actions. FlashCrush runs the entire pipeline locally in your browser.",
+      "Online PDF and image utilities force uploads to remote servers and paywall basic batch workflows. Flash Crush powers 29+ integrated utilities completely in-browser with zero server uploads.",
     metrics: [
-      { value: "17+", label: "PDF & image tools" },
-      { value: "100%", label: "client-side confidentiality" },
-      { value: "0 ms", label: "server upload latency" },
+      { value: "29+", label: "integrated PDF, image & AI tools" },
+      { value: "100%", label: "client-side zero-upload privacy" },
+      { value: "P2P", label: "Drop + offline PWA support" },
     ],
-    tags: ["React.js", "Vite", "WebAssembly (Wasm)", "ONNX AI", "Tesseract OCR", "IndexedDB", "Google Drive API"],
+    tags: ["React 19", "Vite", "WebAssembly (Wasm)", "ONNX AI", "Tesseract OCR", "PWA", "P2P Drop"],
     detailsHeading: "Engine breakdown",
     details: [
-      "8+ PDF super-tools including lossless compression (up to 80% smaller), AES-256 lock/unlock, page merge/split, and 12-language OCR.",
-      "7+ image utilities featuring exact target-KB byte compression, bulk ZIP processing, and on-device ONNX background removal.",
-      "IndexedDB offline file vault plus optional Google Drive OAuth sync with $0/mo server compute overhead.",
+      "Powers 29+ PDF, image, and utility tools locally inside the browser without remote file uploads.",
+      "Includes ONNX Runtime background removal, 12-language Tesseract OCR, target-KB compression, and AES-256 PDF security.",
+      "Supports offline PWA execution, IndexedDB vault history, and direct P2P Drop transfers.",
     ],
     liveUrl: "https://piyush-flash-crush-files.vercel.app/",
     repoUrl: "https://github.com/piyushgupta122006-design/flash-crush-files",
     visualType: "flashcrush",
+  },
+  {
+    id: "studyhub",
+    number: "02",
+    title: "BNN CS Study Hub",
+    subtitle: "Academic Portal & Real-Time Student Vault",
+    kicker: "Full-Stack · EdTech · Production",
+    problem:
+      "Students waste critical study time hunting through scattered group chats for notes and PYQs. BNN CS Study Hub unifies 4 semesters of curriculum in one portal.",
+    metrics: [
+      { value: "107+", label: "active student users" },
+      { value: "4 Semesters", label: "curated syllabus & PYQs" },
+      { value: "Assignment AI", label: "built-in study helper + analytics" },
+    ],
+    tags: ["React", "Firebase Firestore", "Firebase Auth", "PWA", "Assignment AI"],
+    detailsHeading: "Architecture & impact",
+    details: [
+      "Built for CS students (107+ active users across 4 semesters) for curated syllabus notes, practicals, and PYQs.",
+      "Combines Firebase Auth, Firestore real-time analytics, fast in-browser PDF reading, and Assignment AI assistance.",
+      "Co-built alongside lead collaborator Rishikesh Shau for continuous campus exam-week reliability.",
+    ],
+    note: "Academic source repository is private; live platform is publicly accessible.",
+    liveUrl: "https://fycs-study-hub.vercel.app/",
+    visualType: "studyhub",
     flip: true,
   },
   {
     id: "kairo",
     number: "03",
     title: "Kairo AI Assistant",
-    subtitle: "Desktop-First AI Companion",
-    kicker: "Desktop AI · Automation",
+    subtitle: "Desktop-First Telemetry & AI Companion",
+    kicker: "Desktop AI · Python 77.8% · TypeScript 18.8%",
     statusBadge: "In Development",
     problem:
-      "Switching back and forth between desktop apps and browser chat windows breaks flow. Kairo is being designed as a desktop-first AI assistant that lives right where you work.",
+      "Context switching between monitoring tools, reminders, and browser AI tabs slows down daily workflows. Kairo is being built as a desktop-first AI & system telemetry companion.",
     metrics: [
-      { value: "Desktop", label: "native-first architecture" },
-      { value: "In Dev", label: "currently building core modules" },
-      { value: "Workflow", label: "context-aware orchestration" },
+      { value: "CPU + RAM", label: "real-time laptop diagnostics" },
+      { value: "In Dev", label: "Python 77.8% · TypeScript 18.8%" },
+      { value: "Local Q&A", label: "smart reminders & workflows" },
     ],
-    tags: ["Desktop-First", "AI Assistant", "Python", "TypeScript", "LLM Tooling", "In Development"],
+    tags: ["Python (77.8%)", "TypeScript (18.8%)", "Desktop Telemetry", "AI Assistant", "In Development"],
     detailsHeading: "What is in development",
     details: [
-      "Designing a fast desktop command palette and modular assistant pipeline for everyday developer & study tasks.",
-      "Architecting clean separation between UI trigger, structured prompt routing, and extensible tool execution.",
-      "Currently in active development — core modules, UI polish, and system integrations are being iteratively built.",
+      "Monitors real-time laptop CPU usage and RAM health diagnostics right from a unified desktop assistant interface.",
+      "Combines smart reminders and local Q&A workflows while scaling toward deeper desktop automation.",
+      "Currently in active development — core telemetry engine and desktop orchestration modules are being built.",
     ],
-    note: "Active WIP project — architecture and repository details will be expanded as milestones ship.",
+    note: "Active WIP project — architecture and releases are evolving iteratively.",
     visualType: "kairo",
   },
   {
     id: "stresssense",
     number: "04",
     title: "StressSense",
-    subtitle: "Biometric Telemetry Monitor",
-    kicker: "Telemetry · IoT Prototype",
+    subtitle: "Cognitive Load & Behavioral Analytics",
+    kicker: "Behavioral Analytics · React · TypeScript",
     problem:
-      "Physiological stress indicators like GSR and heart pulse fluctuate rapidly and need clean visual thresholds rather than raw unreadable sensor streams.",
+      "Manual mood check-ins interrupt deep work. StressSense estimates cognitive load non-intrusively from subtle interaction patterns inside the browser.",
     metrics: [
-      { value: "GSR + BPM", label: "biometric signals tracked" },
-      { value: "Live", label: "real-time telemetry graphing" },
-      { value: "Web + App", label: "companion UI prototype" },
+      { value: "3 Tiers", label: "Low / Moderate / High cognitive load" },
+      { value: "Keystroke", label: "typing speed & rhythm telemetry" },
+      { value: "Non-Intrusive", label: "error pattern & context analysis" },
     ],
-    tags: ["JavaScript", "Telemetry UI", "Data Visualization", "Web Prototype", "Android (In Dev)"],
-    detailsHeading: "Prototype scope",
+    tags: ["React", "TypeScript", "Behavioral Analytics", "Cognitive Telemetry"],
+    detailsHeading: "How estimation works",
     details: [
-      "Real-time telemetry dashboard visualizing galvanic skin response (GSR), pulse metrics, and threshold alerts.",
-      "Built lightweight web frontend first to validate sensor charts while companion Android integration progresses.",
+      "Non-intrusive cognitive well-being web app analyzing typing speed, keystroke rhythm, error patterns, and usage context.",
+      "Maps behavioral interaction dynamics to real-time Cognitive Load states (Low / Moderate / High).",
     ],
     liveUrl: "https://stress-sense-pvs.vercel.app/",
     visualType: "stresssense",
@@ -214,22 +232,22 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "quickqr",
     number: "05",
-    title: "Quick QR Tool",
-    subtitle: "Instant Client-Side Encoder",
-    kicker: "Frontend · Open Source Utility",
+    title: "QR Code Generator",
+    subtitle: "Fast Vector & Raster QR Encoder",
+    kicker: "Next.js · TypeScript · Open Source",
     problem:
-      "Many QR generators inject tracking redirects or gate SVG downloads behind signups. Quick QR encodes dynamic payloads cleanly on the client.",
+      "Many online QR generators inject tracking redirects or gate lossless exports behind signups. This tool generates custom QR matrices with instant clean downloads.",
     metrics: [
-      { value: "SVG / PNG", label: "instant raster downloads" },
-      { value: "Custom", label: "palette configuration" },
-      { value: "0", label: "tracking redirects or signups" },
+      { value: "SVG / PNG", label: "lossless vector & raster export" },
+      { value: "Custom", label: "color swatch customization" },
+      { value: "Next.js", label: "TypeScript client encoding" },
     ],
-    tags: ["JavaScript", "REST API", "Async / Await", "DOM APIs", "GitHub Pages"],
+    tags: ["Next.js", "TypeScript", "SVG / PNG Export", "Client-Side UI"],
     detailsHeading: "Implementation",
     details: [
-      "Asynchronous QR generation engine with instant live preview, color customization, and clean image export.",
+      "Fast QR code generator with customizable color swatches and instant lossless vector (SVG) and raster (PNG) downloads.",
     ],
-    liveUrl: "https://piyushgupta122006-design.github.io/QR-Generator/",
+    liveUrl: "https://qr-generator-piyushgupta.vercel.app/",
     repoUrl: "https://github.com/piyushgupta122006-design/QR-Generator",
     visualType: "quickqr",
   },
@@ -241,110 +259,74 @@ export const SKILL_GROUPS: SkillGroup[] = [
     index: "01",
     title: "Languages",
     wide: true,
-    defaultNote: "Hover or tap any highlighted skill to see where I use it.",
+    defaultNote: "Hover or tap any highlighted skill to see where it ships.",
     skills: [
-      {
-        label: "JavaScript",
-        size: "xl",
-        note: "Primary web language across FlashCrush, Study Hub, StressSense, and DOM tooling.",
-      },
       {
         label: "TypeScript",
         size: "xl",
-        note: "Strict typed React architectures, modular data modeling, and maintainable UI state.",
+        note: "Strict typed React, Next.js, StressSense behavioral analytics, and Kairo desktop UI.",
       },
       {
         label: "Python",
+        size: "xl",
+        note: "Core telemetry engine (77.8% of codebase) and local Q&A workflows in Kairo AI Assistant.",
+      },
+      {
+        label: "JavaScript",
         size: "lg",
-        note: "AI automation scripts, LLM workflows, and backend experiments for Kairo AI.",
+        note: "Web APIs, async file pipelines, DOM automation, and React/Firebase integrations.",
       },
       {
-        label: "Java & C++",
+        label: "C++",
         size: "lg",
-        note: "BSc CS undergraduate coursework for OOP, Data Structures, and Algorithms.",
+        note: "B.Sc. CS undergraduate systems programming, OOP, and algorithmic problem solving.",
       },
-    ],
-  },
-  {
-    id: "sk-ai",
-    index: "02",
-    title: "AI · Client Compute",
-    defaultNote: "Combining cloud LLMs with on-device browser inference.",
-    skills: [
-      {
-        label: "Gemini API",
-        note: "Multi-modal reasoning, prompt engineering, and structured AI tool workflows.",
-      },
-      {
-        label: "WebAssembly",
-        note: "Zero-server file manipulation & compression engine powering FlashCrush.",
-      },
-      {
-        label: "ONNX AI",
-        note: "On-device neural background removal directly in browser memory.",
-      },
-      { label: "Tesseract OCR" },
     ],
   },
   {
     id: "sk-fe",
-    index: "03",
-    title: "Frontend",
-    defaultNote: "Fast interfaces engineered for both desktop and mobile viewports.",
+    index: "02",
+    title: "Web & Frontend Systems",
+    defaultNote: "Client-heavy web platforms with responsive UI and 3D WebGL experience.",
     skills: [
       {
-        label: "React",
-        note: "React 18/19 component systems, custom hooks, and state-driven UI across all flagship apps.",
+        label: "React 19",
+        note: "Production state & UI architecture across Flash Crush, Study Hub, and portfolio sites.",
       },
       {
-        label: "HTML5 & CSS3",
-        note: "Grid/Flexbox systems, custom animations, print stylesheets, and fluid clamp typography.",
+        label: "WebAssembly",
+        note: "Powers zero-upload compression and local processing across 29+ tools in Flash Crush.",
       },
+      {
+        label: "Next.js",
+        note: "Used in QR Code Generator and fast modern full-stack web interfaces.",
+      },
+      { label: "HTML5 & CSS3" },
       { label: "Tailwind CSS" },
-      { label: "Framer Motion" },
+      { label: "Three.js" },
     ],
   },
   {
-    id: "sk-be",
-    index: "04",
-    title: "Backend & Data",
-    defaultNote: "Serverless databases, auth, and persistent offline storage.",
+    id: "sk-ai",
+    index: "03",
+    title: "AI · Databases · Tooling",
+    defaultNote: "Blending serverless databases with on-device ML inference.",
     skills: [
       {
         label: "Firebase",
-        note: "Firestore real-time counters, Google OAuth, and role rules in BNN CS Study Hub.",
+        note: "Firestore analytics, syllabus vault & Auth powering 107+ users in BNN CS Study Hub.",
       },
       {
-        label: "Node.js",
-        note: "CLI tooling, GitHub API/calendar data pipelines, and backend runtime logic.",
+        label: "ONNX Runtime",
+        note: "In-browser neural network background removal without sending images to a server.",
       },
       {
-        label: "IndexedDB",
-        note: "Offline-first browser vault storing file history privately on the user's device.",
+        label: "Tesseract OCR",
+        note: "Local optical character recognition extracting text directly in the browser.",
       },
-      { label: "REST APIs" },
-      { label: "SQL / DBMS" },
-    ],
-  },
-  {
-    id: "sk-ops",
-    index: "05",
-    title: "Infra & Tooling",
-    defaultNote: "Automated deployments and rapid iteration.",
-    skills: [
-      {
-        label: "Vite",
-        note: "Sub-second HMR and optimized production builds with PWA service workers.",
-      },
-      {
-        label: "Vercel",
-        note: "Continuous Git-to-production deployment hosting portfolio and web apps.",
-      },
-      {
-        label: "Git & GitHub",
-        note: "Version control, GitHub Actions automation, and clean commit history.",
-      },
-      { label: "PWA" },
+      { label: "Vite" },
+      { label: "Git & GitHub" },
+      { label: "Windsurf / Qoder" },
     ],
   },
 ];
@@ -356,50 +338,76 @@ export const CS_FUNDAMENTALS = [
   "Operating Systems",
   "Computer Networks",
   "OOP",
-  "System Design",
+  "System Telemetry",
 ];
 
 export const EDUCATION_ENTRIES = [
   {
-    date: "2025 – 2028",
-    title: "B.Sc. Computer Science (SYCS — 2nd Year)",
+    date: "2025 – Ongoing (2028 Expected)",
+    title: "B.Sc. Computer Science (SYCS)",
     org: "BNN College, Bhiwandi · University of Mumbai",
-    badge: "Currently Studying · SYCS",
+    badge: "Sem 1: 7.09 · Sem 2: 7.27 · Sem 3: 7.73 SGPA",
     points: [
-      "Second-year Computer Science undergraduate focusing on Data Structures, DBMS, Operating Systems, and Software Engineering.",
-      "Co-created the BNN CS Study Hub platform adopted by 107+ fellow students across FYCS & SYCS batches.",
+      "Consistent upward SGPA progression across semesters: Sem 1 (7.09), Sem 2 (7.27), Sem 3 (7.73).",
+      "Core coursework in C++, Python, DBMS, Data Structures, Operating Systems, and Web Engineering.",
     ],
+  },
+  {
+    date: "2022 – 2024 (Completed)",
+    title: "HSC (12th) — Science Stream",
+    org: "BNN College, Bhiwandi",
+    points: ["Completed Higher Secondary Certificate in the Science stream."],
+  },
+  {
+    date: "2021 – 2022 (Completed)",
+    title: "SSC (10th) — 60.40%",
+    org: "Seth Jugilal Poddar English Medium High School, Bhiwandi",
+    points: ["Completed Secondary School Certificate examination with 60.40%."],
   },
 ];
 
 export const EXPERIENCE_ENTRIES = [
   {
     date: "2025 – Present",
-    title: "Independent Full-Stack & AI Systems Builder",
-    org: "Self-Driven Engineering & Campus Projects",
+    title: "Full-Stack Web & AI Tools Builder",
+    org: "5+ Shipped Projects & Active R&D",
     points: [
-      "Architected and deployed FlashCrush (17+ client-side WebAssembly & ONNX utilities) and StressSense telemetry prototype on Vercel.",
-      "Maintained real-time campus infrastructure via BNN CS Study Hub serving 107+ active users.",
-      "Currently designing and building Kairo AI Assistant — a desktop-first AI productivity companion.",
+      "Built Flash Crush (29+ zero-upload Wasm & ONNX tools with offline PWA & P2P Drop).",
+      "Co-built BNN CS Study Hub serving 107+ peers across 4 semesters with Firebase & Assignment AI.",
+      "Shipped StressSense (keystroke behavioral cognitive load monitor) & QR Code Generator (Next.js).",
+      "Developing Kairo AI Assistant (77.8% Python, 18.8% TypeScript) for real-time CPU/RAM telemetry & local Q&A.",
     ],
   },
 ];
 
-export const CREDENTIAL_SLOTS = [
+export const CERTIFICATIONS: CredentialGroup[] = [
   {
-    group: "Degree",
-    items: ["B.Sc. Computer Science — Second Year (SYCS), 2025–2028 (In Progress)"],
+    group: "IBM SkillsBuild",
+    items: [
+      {
+        label: "Artificial Intelligence Fundamentals (Feb 2026) — Credly Verified",
+        url: "https://www.credly.com/badges/fab13010-9ab5-4bc5-a4b9-71d39992a685",
+      },
+      {
+        label: "Problem Solving & Process Controls (Feb 2026) — Credly Verified",
+        url: "https://www.credly.com/badges/86e5d15b-309c-4982-a0ed-a9b637efcacc",
+      },
+      {
+        label: "Communication & Personality Dynamics (Feb 2026) — Credly Verified",
+        url: "https://www.credly.com/badges/165e8323-f02e-425b-910f-03ac4b47a3a8",
+      },
+    ],
   },
   {
-    group: "Active Build",
-    items: ["Kairo AI Assistant (Desktop-first AI workflow tool — In Development)"],
+    group: "GitHub Education",
+    items: [{ label: "GitHub Education Student Developer Pack — Active" }],
   },
   {
-    group: "Live Ships",
-    items: ["BNN CS Study Hub · FlashCrush Studio · StressSense · Quick QR Tool"],
+    group: "Strengths",
+    items: [{ label: "Quick Learner · Structured Problem Solving · End-to-End Practical Execution" }],
   },
   {
-    group: "Credentials",
-    items: ["Detailed achievements, ratings & verified certificates — scheduled for next update"],
+    group: "Languages",
+    items: [{ label: "English · Hindi" }],
   },
 ];
