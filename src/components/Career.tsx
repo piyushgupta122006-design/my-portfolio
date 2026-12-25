@@ -30,7 +30,7 @@ const Career = () => {
                 <h3>Upward Academic Progression</h3>
                 <p>
                   Consistent semester-over-semester SGPA growth across Mumbai University coursework:
-                  Sem 1 (7.09) → Sem 2 (7.27) → Sem 3 (7.73 SGPA), alongside 5+ shipped platforms.
+                  Sem 1 (7.09) → Sem 2 (7.27) → Sem 3 (7.73 SGPA), alongside 6+ shipped platforms.
                 </p>
               </div>
             </article>

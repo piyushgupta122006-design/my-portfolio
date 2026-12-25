@@ -18,7 +18,7 @@ export interface ProjectItem {
   note?: string;
   liveUrl?: string;
   repoUrl?: string;
-  visualType: "flashcrush" | "studyhub" | "kairo" | "stresssense" | "quickqr";
+  visualType: "kavachscan" | "flashcrush" | "studyhub" | "kairo" | "stresssense" | "quickqr";
   flip?: boolean;
 }
 
@@ -54,7 +54,7 @@ export const PORTFOLIO_PROFILE = {
   fullName: "Piyush Gupta",
   headlineStatus: "BSc CS (SYCS) · Full-Stack & AI Builder · Open for Roles",
   eyebrow: "AI · Full-Stack · Client-Side WebAssembly",
-  lede: "Computer Science undergraduate (SYCS) specializing in full-stack web engineering, client-side WebAssembly studios, and AI-integrated tools — building 5+ shipped platforms alongside Kairo, a desktop-first AI & telemetry assistant.",
+  lede: "Computer Science undergraduate (SYCS) specializing in full-stack web engineering, client-side WebAssembly studios, and AI/security tooling — building 6+ shipped platforms alongside Kairo, a desktop-first AI & telemetry assistant.",
   portraitImage: "/assets/about-back.jpg",
   portraitAlt:
     "Stylized blue portrait illustration of Piyush Gupta working with neural networks and modern UI telemetry",
@@ -72,7 +72,7 @@ export const PORTFOLIO_PROFILE = {
   college: "BNN College, Bhiwandi (University of Mumbai)",
   sgpaSummary: "Sem 1: 7.09 · Sem 2: 7.27 · Sem 3: 7.73 SGPA",
   careerObjective:
-    "Computer Science undergraduate (SYCS) specializing in full-stack web engineering, client-side WebAssembly studios, and AI-integrated tools, with 5+ shipped projects spanning React/Firebase platforms, on-device Wasm systems, and Python desktop telemetry. Seeking an internship or entry-level software engineering role to deliver reliable, production-grade code.",
+    "Computer Science undergraduate (SYCS) specializing in full-stack web engineering, client-side WebAssembly studios, and AI/security tooling, with 6+ shipped projects spanning React/FastAPI security apps, Firebase platforms, on-device Wasm systems, and Python desktop telemetry. Seeking an internship or entry-level software engineering role to deliver reliable, production-grade code.",
   strengths: "Quick Learner, Structured Problem Solving, End-to-End Practical Execution",
   languagesSpoken: "English, Hindi",
   links: {
@@ -88,6 +88,7 @@ export const PORTFOLIO_PROFILE = {
 
 export const TICKER_ITEMS = [
   { bold: "7.73", label: "Sem 3 SGPA · B.Sc. Computer Science" },
+  { bold: "KavachScan", label: "UPI, URL & APK pre-click risk triage" },
   { bold: "29+", label: "Local Wasm & AI tools in Flash Crush" },
   { bold: "107+", label: "BNN CS Study Hub active peers" },
   { bold: "100%", label: "Client-side on-device privacy" },
@@ -124,7 +125,7 @@ export const MILESTONES = [
   },
   {
     date: "2025 – 2026",
-    text: "Shipped Flash Crush (29+ client-side tools), BNN CS Study Hub (107+ peers), StressSense, and QR Code Generator while earning 3 IBM SkillsBuild Credly badges.",
+    text: "Shipped KavachScan v1.0.0 (UPI/URL/APK risk triage), Flash Crush (29+ client-side tools), BNN CS Study Hub (107+ peers), StressSense, and QR Code Generator while earning 3 IBM SkillsBuild Credly badges.",
   },
   {
     date: "Current",
@@ -134,8 +135,33 @@ export const MILESTONES = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "flashcrush",
+    id: "kavachscan",
     number: "01",
+    title: "KavachScan",
+    subtitle: "Pre-Click Scam & Malware Risk Triage",
+    kicker: "Cybersecurity · FastAPI · React",
+    problem:
+      "Indian users regularly face UPI collect-request scams, typosquatted phishing links, and malicious WhatsApp APKs before clicking. KavachScan runs pre-click risk triage with unified 0–100 scoring, evidence flags, and instant offline demo replay.",
+    metrics: [
+      { value: "3", label: "scanners: UPI, URL & APK" },
+      { value: "40/40", label: "passing backend unit tests" },
+      { value: "6", label: "offline demo replay presets" },
+    ],
+    tags: ["React", "FastAPI", "Python", "Docker", "SSRF Guard", "Vercel / Render"],
+    detailsHeading: "Security & architecture",
+    details: [
+      "Inspects UPI QR intents (pa/pn/am/mc lures & brand impersonation), URL redirect chains (up to 10 hops, rapidfuzz top-30 Indian brand typosquatting, WHOIS age, credential forms), and Android APKs statically via zipfile + pyaxmlparser (permissions, package spoofing, SHA-256, DEX Telegram/URL regex).",
+      "Hardened with SSRF private, loopback, metadata & CGNAT IP blocking, streaming APK upload & zip-bomb caps with try/finally temp cleanup, CORS origin allowlisting, and proxy-aware rightmost X-Forwarded-For sliding-window rate limiting.",
+      "Dual-mode Dockerized FastAPI backend (Render) + React/Vite frontend (Vercel): SQLite locally or stateless browser localStorage in cloud mode, plus 6 offline Indian scam presets for cold-start replay.",
+    ],
+    note: "Free-tier Render API sleeps after inactivity — use Demo Replay Mode inside the app for instant walkthroughs while it wakes.",
+    liveUrl: "https://kavachscan.vercel.app",
+    repoUrl: "https://github.com/piyushgupta122006-design/KavachScan",
+    visualType: "kavachscan",
+  },
+  {
+    id: "flashcrush",
+    number: "02",
     title: "Flash Crush",
     subtitle: "Client-Side File Studio & On-Device AI",
     kicker: "WebAssembly · ONNX AI · PWA",
@@ -156,10 +182,11 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://piyush-flash-crush-files.vercel.app/",
     repoUrl: "https://github.com/piyushgupta122006-design/flash-crush-files",
     visualType: "flashcrush",
+    flip: true,
   },
   {
     id: "studyhub",
-    number: "02",
+    number: "03",
     title: "BNN CS Study Hub",
     subtitle: "Academic Portal & Real-Time Student Vault",
     kicker: "Full-Stack · EdTech · Production",
@@ -180,11 +207,10 @@ export const PROJECTS: ProjectItem[] = [
     note: "Academic source repository is private; live platform is publicly accessible.",
     liveUrl: "https://fycs-study-hub.vercel.app/",
     visualType: "studyhub",
-    flip: true,
   },
   {
     id: "kairo",
-    number: "03",
+    number: "04",
     title: "Kairo AI Assistant",
     subtitle: "Desktop-First Telemetry & AI Companion",
     kicker: "Desktop AI · Python 77.8% · TypeScript 18.8%",
@@ -205,10 +231,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     note: "Active WIP project — architecture and releases are evolving iteratively.",
     visualType: "kairo",
+    flip: true,
   },
   {
     id: "stresssense",
-    number: "04",
+    number: "05",
     title: "StressSense",
     subtitle: "Cognitive Load & Behavioral Analytics",
     kicker: "Behavioral Analytics · React · TypeScript",
@@ -227,11 +254,10 @@ export const PROJECTS: ProjectItem[] = [
     ],
     liveUrl: "https://stress-sense-pvs.vercel.app/",
     visualType: "stresssense",
-    flip: true,
   },
   {
     id: "quickqr",
-    number: "05",
+    number: "06",
     title: "QR Code Generator",
     subtitle: "Fast Vector & Raster QR Encoder",
     kicker: "Next.js · TypeScript · Open Source",
@@ -250,6 +276,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://qr-generator-piyushgupta.vercel.app/",
     repoUrl: "https://github.com/piyushgupta122006-design/QR-Generator",
     visualType: "quickqr",
+    flip: true,
   },
 ];
 
@@ -269,7 +296,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         label: "Python",
         size: "xl",
-        note: "Core telemetry engine (77.8% of codebase) and local Q&A workflows in Kairo AI Assistant.",
+        note: "FastAPI security backend in KavachScan plus core telemetry engine (77.8% of codebase) in Kairo AI Assistant.",
       },
       {
         label: "JavaScript",
@@ -291,7 +318,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       {
         label: "React 19",
-        note: "Production state & UI architecture across Flash Crush, Study Hub, and portfolio sites.",
+        note: "Production state & UI architecture across KavachScan, Flash Crush, Study Hub, and portfolio sites.",
       },
       {
         label: "WebAssembly",
@@ -312,6 +339,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: "AI · Databases · Tooling",
     defaultNote: "Blending serverless databases with on-device ML inference.",
     skills: [
+      {
+        label: "FastAPI",
+        note: "Powers KavachScan's REST API with SSRF guards, zip-bomb checks, rate limiting, and stateless cloud mode.",
+      },
+      {
+        label: "Docker",
+        note: "Containerizes KavachScan's FastAPI backend for Render deployment.",
+      },
       {
         label: "Firebase",
         note: "Firestore analytics, syllabus vault & Auth powering 107+ users in BNN CS Study Hub.",
@@ -370,8 +405,9 @@ export const EXPERIENCE_ENTRIES = [
   {
     date: "2025 – Present",
     title: "Full-Stack Web & AI Tools Builder",
-    org: "5+ Shipped Projects & Active R&D",
+    org: "6+ Shipped Projects & Active R&D",
     points: [
+      "Shipped KavachScan v1.0.0 (FastAPI + Docker on Render, React on Vercel) for UPI QR, URL/SSRF, and APK static risk triage (40/40 unit tests).",
       "Built Flash Crush (29+ zero-upload Wasm & ONNX tools with offline PWA & P2P Drop).",
       "Co-built BNN CS Study Hub serving 107+ peers across 4 semesters with Firebase & Assignment AI.",
       "Shipped StressSense (keystroke behavioral cognitive load monitor) & QR Code Generator (Next.js).",

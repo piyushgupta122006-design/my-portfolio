@@ -125,7 +125,7 @@ const ResumePage = ({ onBack }: ResumePageProps) => {
               <b>Web &amp; Frontend Systems:</b> HTML5, CSS3, React 19, Next.js, Tailwind CSS, WebAssembly (Wasm), Three.js
             </p>
             <p>
-              <b>Databases, AI &amp; Tooling:</b> Firebase (Firestore &amp; Auth), ONNX Runtime, Tesseract OCR, Git/GitHub, Vite, AI IDEs (Windsurf, Qoder)
+              <b>Databases, AI &amp; Tooling:</b> FastAPI, Docker, Firebase (Firestore &amp; Auth), ONNX Runtime, Tesseract OCR, Git/GitHub, Vite, AI IDEs (Windsurf, Qoder)
             </p>
           </div>
         </section>
