@@ -141,7 +141,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Pre-Click Scam & Malware Risk Triage",
     kicker: "Cybersecurity · FastAPI · React",
     problem:
-      "Indian users regularly face UPI collect-request scams, typosquatted phishing links, and malicious WhatsApp APKs before clicking. KavachScan runs pre-click risk triage with unified 0–100 scoring, evidence flags, and instant offline demo replay.",
+      "Indian users regularly face UPI QR & pre-filled payment traps, typosquatted phishing links, and malicious WhatsApp APKs before clicking. KavachScan runs pre-click risk triage with unified 0–100 scoring, evidence flags, and instant offline demo replay.",
     metrics: [
       { value: "3", label: "scanners: UPI, URL & APK" },
       { value: "40/40", label: "passing backend unit tests" },

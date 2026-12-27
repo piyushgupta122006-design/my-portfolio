@@ -15,37 +15,40 @@ function renderVisual(visualType: ProjectItem["visualType"]) {
           <g stroke="rgba(125,211,252,.07)">
             <path d="M0 60h420M0 120h420M0 180h420M0 240h420M70 0v300M140 0v300M210 0v300M280 0v300M350 0v300" />
           </g>
-          <path className="vis-svg__edge" d="M122 92 C 142 92, 144 150, 160 150" stroke="url(#ks-edge)" />
-          <path className="vis-svg__edge" d="M122 150 H 160" stroke="url(#ks-edge)" />
-          <path className="vis-svg__edge vis-svg__edge--b" d="M122 208 C 142 208, 144 150, 160 150" stroke="rgba(125,211,252,.45)" />
-          <path className="vis-svg__edge" d="M264 150 C 276 150, 276 114, 288 114" stroke="url(#ks-edge)" />
-          <path className="vis-svg__edge vis-svg__edge--b" d="M264 150 C 276 150, 276 186, 288 186" stroke="rgba(125,211,252,.35)" />
+          <path className="vis-svg__edge" d="M120 92 C 140 92, 140 150, 156 150" stroke="url(#ks-edge)" />
+          <path className="vis-svg__edge" d="M120 150 H 156" stroke="url(#ks-edge)" />
+          <path className="vis-svg__edge vis-svg__edge--b" d="M120 208 C 140 208, 140 150, 156 150" stroke="rgba(125,211,252,.45)" />
+          <path className="vis-svg__edge" d="M260 150 C 270 150, 270 114, 280 114" stroke="url(#ks-edge)" />
+          <path className="vis-svg__edge vis-svg__edge--b" d="M260 150 C 270 150, 270 186, 280 186" stroke="rgba(125,211,252,.35)" />
           <circle className="vis-svg__pulse" r="4" fill="#F2F7FF">
-            <animateMotion dur="3.4s" repeatCount="indefinite" path="M122 150 H 160 L 264 150 C 276 150, 276 114, 288 114" />
+            <animateMotion dur="3.4s" repeatCount="indefinite" path="M120 150 H 156 L 260 150 C 270 150, 270 114, 280 114" />
           </circle>
           <g className="vis-svg__node">
-            <rect x="26" y="74" width="96" height="36" rx="18" />
-            <text x="74" y="96">UPI QR</text>
+            <rect x="24" y="74" width="96" height="36" rx="18" />
+            <text x="72" y="96">UPI QR</text>
           </g>
           <g className="vis-svg__node">
-            <rect x="26" y="132" width="96" height="36" rx="18" />
-            <text x="74" y="154">URL / SSRF</text>
+            <rect x="24" y="132" width="96" height="36" rx="18" />
+            <text x="72" y="154">URL / SSRF</text>
           </g>
           <g className="vis-svg__node">
-            <rect x="26" y="190" width="96" height="36" rx="18" />
-            <text x="74" y="212">APK Static</text>
+            <rect x="24" y="190" width="96" height="36" rx="18" />
+            <text x="72" y="212">APK Static</text>
           </g>
           <g className="vis-svg__node is-ok">
-            <rect x="160" y="128" width="104" height="44" rx="22" />
-            <text x="212" y="154">Risk Engine</text>
+            <rect x="156" y="128" width="104" height="44" rx="22" />
+            <text x="208" y="154">Risk Engine</text>
           </g>
           <g className="vis-svg__node is-ok">
-            <rect x="288" y="96" width="110" height="36" rx="18" />
-            <text x="343" y="118">0–100 Score</text>
+            <rect x="280" y="96" width="122" height="36" rx="18" />
+            <text x="341" y="118">0–100 Score</text>
           </g>
           <g className="vis-svg__node is-sub">
-            <rect x="288" y="168" width="110" height="36" rx="18" />
-            <text x="343" y="190">SAFE / DANGER</text>
+            <rect x="280" y="164" width="122" height="44" rx="22" />
+            <text x="341" y="183" style={{ fontSize: "9.5px" }}>
+              <tspan x="341">SAFE / SUSPICIOUS</tspan>
+              <tspan x="341" dy="12">/ DANGER</tspan>
+            </text>
           </g>
           <text className="vis-svg__label" x="28" y="38">
             PRE-CLICK RISK TRIAGE · UPI · URL · APK
@@ -195,8 +198,8 @@ const Work = () => {
             Products shipped, and <em>what’s next.</em>
           </h2>
           <p className="section-lede" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
-            Practical software engineered around clear constraints — offline privacy in WebAssembly,
-            campus-scale utility, and desktop-native AI assistance.
+            Practical software engineered around clear constraints — pre-click security triage,
+            offline privacy in WebAssembly, campus-scale utility, and desktop-native AI assistance.
           </p>
         </header>
 
